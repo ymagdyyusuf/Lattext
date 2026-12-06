@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة نقل lat-ind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wght@700;800&display=swap">
+<style>
+/* VOICE work: a calm control panel the user glances at between steps
+   IDEA a station departure board: twelve stops, one train moving
+   PICTURE the route of 12 stations, done filled, current in signal red
+   COLOUR white ground, black ink, signal red #e4002b for "now", one grey
+   TYPE IBM Plex Sans Arabic for text, Archivo for numerals
+   LAYOUT title + big counter on top, route full width, current step card, then all steps */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f5f5,#181818);--red:#e4002b;--ok:light-dark(#111,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.num{font-family:Archivo,"IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:8px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mut);margin:8px 0 0}
+.count{text-align:start;white-space:nowrap}
+.count b{font-size:clamp(52px,9vw,88px);line-height:.9;display:block}
+.count span{color:var(--mut);font-size:15px}
+.upd{font-size:14px;color:var(--mut);margin-top:14px}
+.upd b{color:var(--red)}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>نقل مشروع lat-ind للأكاونت الجديد</h1>
+        <p class="sub">كل خطوة فيها رسالة جاهزة. انسخها، والصقها في جلسة Claude القديمة، وابعتلي صورة الرد.</p>
+      </div>
+      <div class="count num"><b id="cnt">3/12</b><span>خطوات خلصت</span></div>
+    </div>
+    <p class="upd"><a href="https://raw.githack.com/ymagdyyusuf/Lattext/main/index.html?p=channel.html" style="color:inherit;font-weight:700">القناة (in / not in) ←</a> · آخر تحديث: <b>6 ديسمبر 2026 · 5:15 م</b> · اعمل Refresh للصفحة بعد كل رد مني.</p>
+  </div>
+</header>
+
+<style>
+.route{background:var(--soft);border-block:1px solid var(--line)}
+.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;margin:6px 0 4px}
+.track::before{content:"";position:absolute;top:22px;inset-inline:4%;height:4px;background:var(--line)}
+.track .fill{position:absolute;top:22px;inset-inline-start:4%;height:4px;background:var(--ink)}
+.st{position:relative;text-align:center;padding:0 2px}
+.st a{color:inherit;text-decoration:none;display:block}
+.dot{width:44px;height:44px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font:800 16px Archivo,sans-serif;border:3px solid var(--ink);background:var(--bg);position:relative;z-index:1}
+.st.done .dot{background:var(--ink);color:var(--bg)}
+.st.now .dot{border-color:var(--red);color:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 18%,transparent);animation:pulse 1.8s ease-in-out infinite}
+.st.next .dot{border-color:var(--mut);color:var(--mut)}
+.st small{display:block;font-size:13px;line-height:1.35;margin-top:8px;color:var(--mut)}
+.st.now small{color:var(--red);font-weight:700}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 6%,transparent)}}
+@media(max-width:760px){.track{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:18px}.track::before,.track .fill{display:none}.dot{width:40px;height:40px}}
+</style>
+<section class="band route" aria-label="خريطة الخطوات">
+  <div class="wrap"><div class="track" id="track"></div></div>
+</section>
+
+<style>
+.now-card{border:3px solid var(--red);padding:clamp(18px,3vw,30px);margin-top:4px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff}
+.tag.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.tag.y{background:var(--ink);color:var(--bg)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:10px 0 6px}
+h3{font-size:18px;margin:18px 0 6px}
+.msg{position:relative;background:var(--soft);border:1px solid var(--line);margin:10px 0}
+.msg pre{margin:0;padding:16px 16px 16px 16px;white-space:pre-wrap;font:15px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl;text-align:right;max-height:420px;overflow:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+button{font:700 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ok{background:var(--red);border-color:var(--red);color:#fff}
+.hint{font-size:14px;color:var(--mut)}
+ul.steps,ol.steps{margin:6px 0;padding-inline-start:22px}
+ul.steps li,ol.steps li{margin:4px 0}
+.check{border-inline-start:4px solid var(--ink);padding:8px 14px;background:var(--soft);margin-top:12px}
+.warn{border-inline-start:4px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 7%,var(--bg));margin-top:12px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div id="now"></div>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:28px 0 8px}
+.rule{border:1px solid var(--line);padding:14px 16px}
+.rule b{display:block;margin-bottom:4px}
+.rule.r{border-color:var(--red)}
+</style>
+    <div class="rules">
+      <div class="rule r"><b>امسح مربع الكتابة قبل اللصق</b>Claude بيقترح رسايل في المربع لوحده. متبعتش أي حاجة مكتوبة فيه غير الرسالة اللي من هنا.</div>
+      <div class="rule r"><b>ممنوع الحذف</b>أي اقتراح بحذف ملف أو مجلد (زي <code>out_056</code>) نرفضه لحد ما النقل يخلص.</div>
+      <div class="rule"><b>بعد كل رد</b>صوّر رد Claude وابعتهولي في المحادثة، وأنا أحدّث الصفحة دي.</div>
+      <div class="rule"><b>الرسايل الجاية مسودة</b>ممكن أعدّلها حسب النتايج. الخطوة اللي اتعدلت هيبان جنبها «اتحدّثت».</div>
+    </div>
+
+<style>
+.all{margin-top:30px}
+.all>h2{font-size:24px;border-top:4px solid var(--ink);padding-top:14px}
+details.step{border-bottom:1px solid var(--line)}
+details.step>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;min-height:44px}
+details.step>summary::-webkit-details-marker{display:none}
+.sn{font:800 26px Archivo,sans-serif;color:var(--mut)}
+details.step.done .sn{color:var(--ink)}
+details.step.now .sn{color:var(--red)}
+.stt{font-weight:700;font-size:17px;line-height:1.4}
+.stt small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.body{padding:0 0 18px;padding-inline-start:64px}
+@media(max-width:600px){.body{padding-inline-start:0}details.step>summary{grid-template-columns:40px minmax(0,1fr) auto}}
+.foot{color:var(--mut);font-size:14px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+    <section class="all">
+      <h2>كل الخطوات</h2>
+      <div id="list"></div>
+    </section>
+    <p class="foot">الصفحة دي بتحفظ علامة «أرسلتها» على جهازك بس. الحالة الحقيقية لكل خطوة بحدّثها أنا بعد ما تبعتلي الرد.</p>
+  </div>
+</main>
+
+<script>
+{
+const S=[
+{n:1,t:"رفع الكود والفروع على GitHub",s:"done",who:"Claude",sum:"21 فرعاً، كلها مطابقة، والمستودع Private."},
+{n:2,t:"الوسوم",s:"done",who:"Claude",sum:"الرفع اترفض (403)، فاتعمل البديل: ملف TAGS.md و16 فرعاً اسمها tage-…"},
+{n:3,t:"المكتبات وسكريبت التجهيز",s:"done",who:"Claude",sum:"مجلد migration فيه 4 ملفات، والسكريبت اشتغل من الصفر بدون أخطاء. الكتاب الأول: NOTHING CHANGED."},
+{n:4,t:"نسخة نظيفة + نتيجة مرجعية",s:"done",who:"Claude",sum:"نسخة جديدة من GitHub (764 ملف، 259 تعديل) اشتغلت: 23 فحص مطابق، و2 مستنيين الملفات الكبيرة، والسكريبت اتبنى من الصفر بنفس البصمة بالظبط. اتضاف verify.sh وملف بالملفات الناقصة من GitHub. فحص الأعطال المزروعة لسه شغال في الخلفية."},
+{n:5,t:"جرد كل حاجة برّه git + الوكلاء",s:"done",who:"Claude",sum:"الوكلاء الـ 11 كلهم جوه .claude/agents ومرفوعين. 4 skills من superpowers اتنسخوا جوه المشروع. التنبيه الآلي جاي من منصة Claude نفسها، وهيظهر تلقائي. فحص الأعطال المزروعة: 67 من 70، والـ 3 الباقيين معروفين من قبل. برّه git: 6.3 جيجا جوه المشروع + حوالي 6.2 جيجا برّه (سجل المحادثة، وسجلات الوكلاء، ومرفوعاتك، والمسودات). الجرد في migration/INVENTORY.md وDEC-280."},
+{n:6,t:"ملف التسليم وطريقة الشغل",s:"now",who:"Claude",state:"دلوقتي",
+pre:["امسح الرسالة اللي Claude كاتبها في المربع، والصق الرسالة دي بدالها."],
+msg:`الخطوة ٦ فقط: التسليم والتوثيق.
+
+١. اكتب HANDOFF.md: أين توقفنا، والخطوة القادمة، وكل ما تعرفه ولا يظهر في الملفات.
+
+٢. اكتب WORKFLOW.md يشرح طريقة العمل التي وصلنا إليها:
+- متى يُستدعى كل وكيل، ولماذا.
+- ترتيب الخطوات في كل مهمة.
+- البوابات والمراجعة قبل كل تسليم.
+- قواعدي الدائمة كلها.
+بحيث يعمل Claude في الحساب الجديد بنفس الطريقة بالضبط، من أول رسالة.
+
+٣. صحّح CLAUDE.md و STATUS_ar.md و START_HERE.md: احذف القواعد القديمة المتعارضة مثل «لا push»، واجعل CLAUDE.md يوجّه إلى ملف التسليم أولاً.
+
+٤. اذكر في التسليم أن الجلسات الجديدة تنزّل آخر ٥٠ تعديل فقط، وأن الأمر bash migration/setup.sh --full ينزّل التاريخ كاملاً ويجهّز كل شيء، ثم migration/verify.sh يتحقق من كل الفحوص.
+
+٥. اكتب قائمة بما يجب أن أعيده يدوياً في الحساب الجديد: الإضافات، والمهارات، وإعدادات البيئة.
+
+٦. معظم الوكلاء كانوا من النوع العام، وكنت تعطيهم الدور في نص التكليف. احفظ نصوص التكليف التي استعملتها لكل دور (خاصة المراجع المستقل، ومحلل pm-analyst، ومدقق البناء) كقوالب جاهزة داخل .claude، واذكر في WORKFLOW.md متى يُستعمل كل قالب.
+
+٧. أضف في ملف التسليم المهام المفتوحة من migration/TASKS.tsv (الجارية والمعلّقة) بالترتيب.
+
+٨. المهارات التي صنعتُها أنا في حسابي (وليست من إضافات): ابحث عن كل المهارات المتزامنة في هذه الجلسة من حسابي، وانسخ كل مهارة بكامل ملفاتها إلى مجلد account-skills داخل المشروع، مجلد لكل مهارة. اكتب قائمة بأسمائها ووصف كل واحدة في account-skills/README.md، وطريقة رفعها في الحساب الجديد.
+
+٩. ارفع، واكتب سطر القرار. اكتب النتيجة باختصار.`,
+chk:"افتح ملف WORKFLOW.md على GitHub، واتأكد إن قواعدك اللي متعود عليها مكتوبة فيه. واتأكد إن مجلد account-skills فيه كل المهارات اللي إنت عاملها."},
+{n:7,t:"قياس الملفات الكبيرة واختبار الرفع",s:"next",who:"Claude",note:"قرارك: ننقل كل حاجة حرفياً، حوالي 12.5 جيجا.",
+msg:`الخطوة ٧ فقط: قياس الملفات الكبيرة واختبار الرفع.
+قراري: ننقل كل شيء حرفياً بلا استثناء، حوالي ١٢٫٥ جيغا، بما فيه:
+- كل ما هو خارج git داخل المشروع (٦٫٣ جيغا)، ومنه مسودات مراجعات المحوّل.
+- وما هو خارج مجلد المشروع: سجل المحادثة، وسجلات الوكلاء، ومرفوعاتي الأصلية، ومجلد المسودات المؤقتة.
+لا تضغط الملفات فعلياً الآن.
+
+١. قِس حجم كل مجموعة بعد الضغط، بالتجربة على عينة من كل مجموعة.
+تأكد أن الخطة تشمل كل الملفات المذكورة في migration/MISSING_FROM_GITHUB.md (مثل REFERENCE.pdf و REF_PURE.indd وملف IDML الكتاب).
+
+٢. اختبر بملف صغير تجريبي:
+أ) هل تقدر ترفعه كملف مرفق في صفحة الإصدارات في مستودع EDU-GPS/lat-ind ؟
+ب) هل تقدر ترسله لي كملف أنزّله؟
+ما الذي نجح؟ وما أقصى حجم في كل طريقة؟ وكم جزءاً يمكن رفعه؟
+
+٣. اقترح التقسيم: الأجزاء مرتبة حسب الأهمية (الأهم أولاً: ما لا يمكن إعادة إنتاجه)، وحجم كل جزء أقل من ١٫٥ جيغا، والطريقة التي نجحت، والوقت المتوقع.
+
+٤. سجل المحادثة فيه بريدي: تأكد أنه سيُرفع فقط في مكان خاص.
+
+٥. اكتب الخطة في migration وارفعها. اكتب النتيجة باختصار.`,
+chk:"ابعتلي الخطة قبل ما توافق على أي ضغط. هراجعها معاك."},
+{n:8,t:"ضغط ورفع الملفات الكبيرة",s:"next",who:"Claude",warn:"متبعتش الرسالة دي غير بعد ما نراجع خطة الخطوة 7 مع بعض. ممكن أعدّلها.",
+msg:`الخطوة ٨: موافق على خطتك لنقل الملفات الكبيرة.
+
+١. اضغط كل ما هو خارج git بلا استثناء، بالتقسيم الذي اقترحته.
+٢. احفظ بصمة كل جزء.
+٣. ارفع أو أرسل الأجزاء بالطريقة التي نجحت، جزءاً جزءاً، وتحقق من كل جزء بعد رفعه.
+٤. اكتب في migration: أسماء الأجزاء، وبصماتها، وكيف تُنزّل وتُفك في الحساب الجديد.
+ثم فُك الأجزاء في نسخة نظيفة تجريبية، وشغّل migration/verify.sh: يجب أن تصبح الفحوص الـ ٢٥ كلها مطابقة، بما فيها الفحصان المنتظران.
+٥. ارفع، واكتب سطر القرار. اكتب النتيجة باختصار.`,
+chk:"لو الطريقة هي إرسال الملفات ليك: نزّلها كلها واحفظها على جهازك كنسخة احتياطية كمان."},
+{n:9,t:"بصمات كل الملفات",s:"next",who:"Claude",
+msg:`الخطوة ٩ فقط: البصمات.
+
+١. اعمل ملف بصمات لكل ملفات المشروع، داخل git وخارجه، بعد كل التعديلات.
+٢. اكتب أمراً واحداً يتحقق من كل البصمات بعد فك الأرشيفات في الحساب الجديد.
+٣. ارفع، واكتب سطر القرار. اكتب النتيجة باختصار.`,
+chk:"لازم عدد الملفات في البصمات يكون قريب من 13,763 أو أكتر."},
+{n:10,t:"Graphify: خريطة الكود",s:"next",who:"Claude",
+msg:`الخطوة ١٠: خريطة للكود بأداة graphify.
+
+١. ثبّت أداة graphify.
+٢. استثنِ: مجلد work، ومجلد input/runs، والصور، وملفات PDF.
+٣. ابنِ الخريطة للكود فقط، بدون أي تحليل للوثائق بالذكاء الاصطناعي.
+٤. احفظ إحصائيات الخريطة (عدد العقد والروابط) في مجلد migration كمرجع.
+٥. ارفع ملف التقرير والإحصائيات فقط، واكتب سطر القرار.
+٦. اكتب لي: كم عقدة ورابط؟ وهل وجدت شيئاً مفيداً في التقرير؟`,
+chk:"الأرقام دي هنقارنها بالخريطة اللي هتتبني في الأكاونت الجديد."},
+{n:11,t:"تجهيز الأكاونت الجديد",s:"next",who:"إنت",
+manual:["افتح نافذة Incognito، وادخل claude.ai/code بالأكاونت الجديد.","GitHub مربوط خلاص ✅. اتأكد إن المستودع EDU-GPS/lat-ind ظاهر في قائمة المستودعات.","افتح إعدادات البيئة (تحت مربع الكتابة ← أيقونة الإعدادات جنب اسم البيئة):\n• Network access: خليه يسمح بمستودعات الحزم (Allow package managers).\n• Setup script: اكتب  bash migration/setup.sh --full\n• Environment variables: حسب ملف INVENTORY.md.","ضيف الإضافات والمهارات اللي في قائمة ملف التسليم: Graphify، وsuperpowers، وأي حاجة تانية مكتوبة هناك.","افتح جلسة جديدة: اختار المستودع EDU-GPS/lat-ind والفرع pm-052."],
+chk:"ابعتلي صورة إعدادات البيئة قبل ما تبدأ الجلسة الجديدة."},
+{n:12,t:"اختبار القبول في الأكاونت الجديد",s:"next",who:"Claude الجديد",note:"الرسالة دي تتبعت في الجلسة الجديدة (Incognito)، مش القديمة.",
+msg:`أنت تستلم مشروعاً منقولاً من حساب آخر.
+ابدأ بقراءة CLAUDE.md ثم HANDOFF.md و WORKFLOW.md، واعمل بنفس الطريقة المكتوبة فيها.
+
+ثم نفّذ اختبار القبول:
+١. شغّل bash migration/setup.sh --full (ينزّل التاريخ كاملاً ويجهّز كل شيء).
+٢. نزّل الأرشيفات الكبيرة، وتحقق من بصمة كل جزء، وفكّها.
+٣. شغّل migration/verify.sh: يجب أن تكون الفحوص الـ ٢٥ كلها مطابقة للنتيجة المرجعية.
+٤. ابنِ السكريبت النهائي وتأكد أن بصمته 349630be…fb14 كما في المرجع.
+٥. شغّل فحص الأعطال المزروعة وقارنه بالمرجع.
+٦. تحقق من بصمات كل الملفات.
+٧. ابنِ خريطة الكود بأداة graphify، وقارن الإحصائيات بالمرجع.
+٨. اكتب MIGRATION_REPORT.md بجدول ✅/❌ لكل بند، وارفعه.
+٩. لخّص لي: ما المشروع؟ أين توقفنا؟ ما الخطوة القادمة؟`,
+msg2:`لخّص المشروع، وأين توقفنا، والخطوة القادمة.`,
+msg2t:"وبعدها ابعت للجلسة القديمة السؤال ده، وقارن الردين ببعض:",
+chk:"لازم verify.sh يطلع 25 من 25 مطابق. لو كل البنود ✅ والملخصين متطابقين، يبقى النقل كامل. اشتغل على الجديد أسبوع قبل ما تعمل Archive للقديم."}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sent={};try{sent=JSON.parse(localStorage.getItem("lat-sent")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("lat-sent",JSON.stringify(sent))}catch(e){}};
+const lbl={done:"خلصت",now:"دلوقتي",next:"جاية"};
+const tg={done:"y",now:"",next:"g"};
+const msgBox=(id,txt)=>`<div class="msg"><pre id="${id}">${esc(txt)}</pre><div class="bar"><button data-copy="${id}">انسخ الرسالة</button><span class="hint" id="${id}-h"></span></div></div>`;
+const body=x=>{let h="";
+ if(x.sum)h+=`<p>${esc(x.sum)}</p>`;
+ if(x.note)h+=`<div class="warn">${esc(x.note)}</div>`;
+ if(x.warn)h+=`<div class="warn">${esc(x.warn)}</div>`;
+ if(x.pre)h+=`<h3>قبلها، إنت بنفسك</h3><ol class="steps">${x.pre.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`;
+ if(x.manual)h+=`<h3>اعمل بنفسك، بالترتيب</h3><ol class="steps">${x.manual.map(p=>`<li style="white-space:pre-line">${esc(p)}</li>`).join("")}</ol>`;
+ if(x.msg){h+=`<h3>الرسالة</h3>`+msgBox("m"+x.n,x.msg);
+  h+=`<button class="${sent[x.n]?"ok":"ghost"}" data-sent="${x.n}">${sent[x.n]?"✓ أرسلتها":"علّم إنها اتبعتت"}</button>`}
+ if(x.msg2)h+=`<h3>${esc(x.msg2t)}</h3>`+msgBox("q"+x.n,x.msg2);
+ if(x.chk)h+=`<div class="check"><b>اتأكد: </b>${esc(x.chk)}</div>`;
+ return h};
+const cur=S.find(x=>x.s==="now");
+const done=S.filter(x=>x.s==="done").length;
+document.getElementById("cnt").textContent=done+"/"+S.length;
+document.getElementById("track").innerHTML=`<div class="fill" style="width:${Math.max(0,(done-0.5)/S.length*92)}%"></div>`+S.map(x=>`<div class="st ${x.s}"><a href="#s${x.n}"><div class="dot">${x.s==="done"?"✓":x.n}</div><small>${esc(x.t.split(" ").slice(0,3).join(" "))}</small></a></div>`).join("");
+if(cur)document.getElementById("now").innerHTML=`<div class="now-card" id="s${cur.n}-now"><span class="tag">الخطوة ${cur.n} · ${esc(cur.state||lbl.now)}</span><span class="tag g" style="margin-inline-start:8px">بيعملها: ${esc(cur.who)}</span><h2>${esc(cur.t)}</h2>${body(cur)}</div>`;
+document.getElementById("list").innerHTML=S.map(x=>`<details class="step ${x.s}" id="s${x.n}" ${x.s==="next"&&x.n===(cur?cur.n+1:1)?"open":""}><summary><span class="sn num">${x.n}</span><span class="stt">${esc(x.t)}<small>بيعملها: ${esc(x.who)}</small></span><span class="tag ${tg[x.s]}">${lbl[x.s]}</span></summary><div class="body">${x.s==="now"?'<p class="hint">تفاصيلها في الكارت الأحمر فوق.</p>':body(x)}</div></details>`).join("");
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-copy]");
+ if(c){const id=c.dataset.copy,txt=document.getElementById(id).textContent,h=document.getElementById(id+"-h");
+  const ok=()=>{c.textContent="✓ اتنسخت";h.textContent="امسح مربع الكتابة في Claude، والصقها.";setTimeout(()=>{c.textContent="انسخ الرسالة"},2500)};
+  const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(id));const s=getSelection();s.removeAllRanges();s.addRange(r);h.textContent="النسخ التلقائي اتمنع. النص متحدد، اضغط Cmd+C."};
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(err){fb()}
+  return}
+ const b=e.target.closest("[data-sent]");
+ if(b){const n=b.dataset.sent;sent[n]=!sent[n];save();b.className=sent[n]?"ok":"ghost";b.textContent=sent[n]?"✓ أرسلتها":"علّم إنها اتبعتت"}
+});
+}
+</script>
+</body>
+</html>
