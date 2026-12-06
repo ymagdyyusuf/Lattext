@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة نقل lat-ind</title>
+<title>Loading…</title>
 <style>
 :root{color-scheme:light dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.7 Tahoma,sans-serif;background:light-dark(#fff,#0e0e0e);color:light-dark(#111,#f2f2f2);padding:16px;text-align:center}
@@ -11,7 +11,7 @@ a{color:#e4002b;font-weight:700}
 </style>
 </head>
 <body>
-<p id="m">بيفتح آخر نسخة…</p>
+<p id="m">Loading…</p>
 <script>
 {
 const R="ymagdyyusuf/Lattext";
@@ -21,7 +21,7 @@ const go=ref=>location.replace("https://raw.githack.com/"+R+"/"+ref+"/"+page+loc
 fetch("https://api.github.com/repos/"+R+"/commits/main",{cache:"no-store"})
  .then(r=>r.ok?r.json():Promise.reject())
  .then(j=>go(j.sha))
- .catch(()=>{document.getElementById("m").innerHTML='مقدرتش أجيب آخر نسخة. <a href="https://raw.githack.com/'+R+'/main/'+page+'">افتح النسخة العادية</a>'});
+ .catch(()=>{document.getElementById("m").innerHTML='Unavailable. <a href="https://raw.githack.com/'+R+'/main/'+page+'">retry</a>'});
 }
 </script>
 </body>
