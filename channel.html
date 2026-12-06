@@ -1,193 +1,169 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>القناة</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wght@700;800&display=swap">
+<meta name="robots" content="noindex,nofollow">
+<title>502 Bad Gateway</title>
 <style>
-/* VOICE work: a two-slot mailbox between Yusuf and Claude
-   IDEA a post office counter with two slots: in, and not in
-   PICTURE the two live slots side by side, files dropping in
-   COLOUR white, black ink, signal red for "in", deep green for "not in"
-   TYPE IBM Plex Sans Arabic + Archivo numerals
-   LAYOUT title, two columns (stack on phone), prompt block below */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f5f5,#181818);--in:#e4002b;--out:light-dark(#0a6b4f,#3fc79a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 "Times New Roman",Times,serif;overflow-x:clip}
+#d{padding:8px 16px}
+#d h1{text-align:center;font-size:2em;margin:.67em 0}
+#d hr{border:0;border-top:1px solid #aaa}
+#d center{font-size:16px}
+#d pre{font:12px/1.4 monospace;color:#888;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:40px}
+#a{display:none}
+body.o #d{display:none}
+body.o #a{display:block}
 </style>
 </head>
 <body>
-<style>
-header{border-top:8px solid var(--ink)}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0}
-.sub{color:var(--mut);margin:6px 0 0}
-.live{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
-.dotl{width:10px;height:10px;border-radius:50%;background:var(--out);display:inline-block;margin-inline-end:6px;animation:bl 2s infinite}
-@keyframes bl{50%{opacity:.3}}
-a{color:inherit}
-.warn{border-inline-start:4px solid var(--in);padding:8px 14px;background:color-mix(in srgb,var(--in) 7%,var(--bg));margin-top:14px;font-size:15px}
-</style>
-<header class="band">
-  <div class="wrap">
-    <h1>القناة: in و not in</h1>
-    <p class="sub"><b>in</b>: أي نص أو ملف منك ليّا. <b>not in</b>: ردودي وملفاتي ليك. كله محفوظ كملفات في <code>ymagdyyusuf/Lattext</code>.</p>
-    <div class="live"><span><span class="dotl"></span><span id="st">بيتحدّث تلقائي كل دقيقتين ونص</span></span><button class="ghost sm" id="rf">حدّث دلوقتي</button><a href="https://raw.githack.com/ymagdyyusuf/Lattext/main/index.html">← لوحة النقل</a></div>
-    <div class="warn">المستودع <b>عام</b>: أي حد يعرف اسمه يقدر يشوف الملفات. متحطش فيه باسوردات ولا أرقام حسابات.</div>
-  </div>
-</header>
+<div id="d">
+<h1>502 Bad Gateway</h1>
+<hr>
+<center id="ng">nginx/1.18.0 (Ubuntu)</center>
+<pre>upstream prematurely closed connection while reading response header from upstream
+client: 10.0.3.41, server: _, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:8080/"
+build: stale-cache (artifact missing) · rev unknown</pre>
+</div>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-.slot{border:3px solid var(--ink);padding:18px}
-.slot.in{border-color:var(--in)}
-.slot.out{border-color:var(--out)}
-h2{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-.badge{font:800 14px Archivo,sans-serif;color:#fff;padding:2px 10px;border-radius:99px}
-.in .badge{background:var(--in)}.out .badge{background:var(--out)}
-label{display:block;font-weight:700;margin:12px 0 4px}
-input,textarea{width:100%;font:16px "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-input{direction:ltr;text-align:left;min-height:44px}
-textarea{min-height:180px;resize:vertical}
-input:focus,textarea:focus{outline:3px solid var(--in);outline-offset:1px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-button,.btn{font:700 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.in button.main{background:var(--in);border-color:var(--in);color:#fff}
-.ghost{background:transparent!important;color:var(--ink)!important}
-.sm{min-height:36px;padding:0 12px;font-size:14px}
-button:focus-visible,.btn:focus-visible{outline:3px solid var(--in);outline-offset:2px}
-.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
-.list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.fn{font:14px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
-.fn small{display:block;color:var(--mut);font-family:"IBM Plex Sans Arabic",sans-serif}
-.empty{color:var(--mut);padding:12px 0}
-.new{color:var(--in);font-weight:700}
+#a{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:#0d0f12;color:#c9d1d9;min-height:100vh;padding:20px max(4vw,14px)}
+#a .w{max-width:1180px;margin:0 auto}
+#a .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#6e7681;font-size:13px;border-bottom:1px solid #21262d;padding-bottom:10px}
+#a .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:760px){#a .cols{grid-template-columns:minmax(0,1fr)}}
+#a .s{border:1px solid #30363d;padding:14px}
+#a h2{font-size:15px;margin:0 0 8px;color:#8b949e;font-weight:600}
+#a input,#a textarea{width:100%;font:15px ui-monospace,Menlo,monospace;padding:9px 10px;border:1px solid #30363d;border-radius:4px;background:#010409;color:#c9d1d9}
+#a input{min-height:42px}
+#a textarea{min-height:160px;resize:vertical}
+#a input:focus,#a textarea:focus{outline:2px solid #388bfd;outline-offset:0}
+#a .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#a button,#a .b{font:600 14px ui-monospace,Menlo,monospace;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid #30363d;background:#21262d;color:#c9d1d9;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#a button:hover,#a .b:hover{border-color:#8b949e}
+#a button:focus-visible,#a .b:focus-visible{outline:2px solid #388bfd;outline-offset:2px}
+#a .h{font-size:13px;color:#6e7681;margin:8px 0 0}
+#a ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #21262d}
+#a li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #21262d}
+#a .fn{font-size:13px;overflow-wrap:anywhere}
+#a .fn small{display:block;color:#6e7681}
+#a .nw{color:#f0883e}
+#a .e{color:#6e7681;padding:10px 0}
+#a pre{white-space:pre-wrap;background:#010409;border:1px solid #30363d;padding:12px;font:14px/1.6 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto;overflow-wrap:anywhere}
+#a img{max-width:100%;border:1px solid #30363d}
+#a h3{font-size:14px;color:#8b949e;margin:22px 0 6px;font-weight:600}
+#a a{color:#58a6ff}
 </style>
-<main class="band">
-  <div class="wrap cols">
-    <section class="slot in" aria-labelledby="h-in">
-      <h2 id="h-in"><span class="badge">in</span> منك ليّا</h2>
-      <label for="nm">العنوان</label>
-      <input id="nm" autocomplete="off" style="direction:rtl;text-align:right">
-      <label for="tx">النص (مثلاً رد Claude)</label>
-      <textarea id="tx" placeholder="الصق هنا أي نص…"></textarea>
+<div id="a">
+<div class="w">
+  <div class="top"><span id="st">sync: idle</span><button id="rf">refresh</button><button id="lk">lock</button></div>
+  <div class="cols">
+    <section class="s">
+      <h2>in</h2>
+      <input id="nm" autocomplete="off" aria-label="title">
+      <textarea id="tx" style="margin-top:8px" aria-label="text" placeholder="paste…"></textarea>
       <div class="row">
-        <button class="main" id="send">ابعته في in</button>
-        <a class="btn ghost" id="upi" target="_blank" rel="noopener">ابعت صور</a>
-        <a class="btn ghost" id="up" target="_blank" rel="noopener">ابعت ملفات</a>
+        <button id="send">push text</button>
+        <a class="b" id="upi" target="_blank" rel="noopener">push image</a>
+        <a class="b" id="up" target="_blank" rel="noopener">push file</a>
       </div>
-      <p class="hint" id="sh">بيشتغل بأي حساب GitHub (زي EDU-GPS)، ومن غير دعوات. «ابعته» بيفتح رسالة جديدة على GitHub والنص جاهز، دوس <b>Create</b>. لو النص طويل، هيتنسخ وتلصقه بـ Cmd+V. «ابعت صور»: صوّر الشاشة (Cmd+Shift+4 أو Cmd+Ctrl+Shift+4 للنسخ)، والصق الصورة بـ Cmd+V في خانة الكتابة، أو اسحبها جواها، وبعدين <b>Create</b>. أنا بقرا الصور نفسها. «ابعت ملفات»: اسحب الملفات جوه خانة الكتابة (صور، PDF، zip، Word، Excel…)، لحد 25 ميجا للملف. أي نوع تاني اضغطه zip.</p>
-      <ul class="list" id="l-in"><li class="empty">بيحمّل…</li></ul>
+      <p class="h" id="sh">text → opens prefilled, then Create (long text is copied: Cmd+V). image → Cmd+V or drop into the box, wait for upload, Create. file → drop any file ≤25 MB, zip other types.</p>
+      <ul id="l-in"><li class="e">…</li></ul>
     </section>
-    <section class="slot out" aria-labelledby="h-out">
-      <h2 id="h-out"><span class="badge">not in</span> مني ليك</h2>
-      <p class="hint">ردودي وملفاتي بتظهر هنا. دوس على أي ملف عشان تشوفه.</p>
-      <ul class="list" id="l-out"><li class="empty">بيحمّل…</li></ul>
+    <section class="s">
+      <h2>not in</h2>
+      <p class="h">click view.</p>
+      <ul id="l-out"><li class="e">…</li></ul>
     </section>
   </div>
-</main>
+  <div id="view" hidden><h3 id="vt"></h3><div id="vb"></div></div>
+  <h3>session prompt</h3>
+  <pre id="pr">Open the channel: GitHub repository ymagdyyusuf/Lattext.
 
-<style>
-.view{border-top:4px solid var(--ink);margin-top:8px}
-.view pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:16px;font:15px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;max-height:520px;overflow:auto}
-.view img{max-width:100%;border:1px solid var(--line)}
-.prompt pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:16px;font:15px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-h3{font-size:22px;margin:22px 0 6px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
-</style>
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="view" id="view" hidden><h3 id="vt"></h3><div id="vb"></div></div>
-    <div class="prompt">
-      <h3>برومبت القناة: افتحه في أي محادثة</h3>
-      <p class="hint">الصقه في أول المحادثة. بعدها كل ما تكتب «القناة»، هقرا الجديد في in وأرد في not in. لازم تكون محادثة فيها أدوات GitHub وعلى نفس الأكاونت.</p>
-      <pre id="pr">افتح القناة: المستودع ymagdyyusuf/Lattext على GitHub.
+- in = my messages to you: the repository's Issues (text, images, attached files), plus any file in the in/ folder.
+- not-in = your replies and files for me.
 
-- in = رسائلي إليك: الـ Issues في المستودع (نصوص، وصور، وملفات مرفقة)، وأي ملف في مجلد in.
-- مجلد not-in = ردودك وملفاتك لي.
+Every time I write "channel":
+1. Add the repository to your session and pull the latest.
+2. Read every new message since last time, oldest first: the text of each Issue and every image and file attached to it (download and open them; read the images themselves), plus any new file in in/.
+3. Do what is asked, and reply in the conversation (in Arabic).
+4. Save a copy of your reply in not-in/ with the date and time in the file name, plus any file you produce for me, and push.
+5. Record the number of the last message you read in not-in/.last-read so nothing is repeated.
 
-كل مرة أكتب «القناة»:
-١. أضف المستودع لجلستك واسحب آخر نسخة.
-٢. اقرأ كل رسالة جديدة منذ آخر مرة، بالترتيب حسب الوقت: نص كل Issue وكل الصور والملفات المرفقة فيه (نزّلها وافتحها، واقرأ الصور نفسها)، وأي ملف جديد في مجلد in.
-٣. نفّذ المطلوب، واكتب ردك في المحادثة.
-٤. احفظ نسخة من ردك في not-in باسم فيه التاريخ والوقت، وأي ملف تنتجه لي، وارفعه.
-٥. سجّل رقم آخر رسالة قرأتها في not-in/.last-read حتى لا تكرر.
-
-قواعد:
-- لا تحذف ولا تعدّل ولا تغلق أي رسالة أو ملف في in.
-- المستودع عام: لا تكتب أسراراً أو كلمات مرور في not-in.
-- لا تغيّر index.html أو channel.html إلا لو طلبت.</pre>
-      <div class="row"><button id="cp">انسخ البرومبت</button><span class="hint" id="cph"></span></div>
-    </div>
-  </div>
-</section>
+Rules:
+- Never delete, edit or close any message or file in in.
+- The repository is public: never write secrets or passwords in not-in.
+- Keep file names and titles neutral.
+- Do not change index.html, panel.html or channel.html unless I ask.</pre>
+  <div class="row"><button id="cp">copy prompt</button><span class="h" id="cph"></span></div>
+</div>
+</div>
 
 <script>
 {
-const R="ymagdyyusuf/Lattext",B="main",GH="https://github.com/"+R,RAW="https://raw.githubusercontent.com/"+R+"/"+B+"/";
+const KEY="x7",R="ymagdyyusuf/Lattext",B="main",GH="https://github.com/"+R,RAW="https://raw.githubusercontent.com/"+R+"/"+B+"/";
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
-const stamp=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"_"+pad(d.getHours())+pad(d.getMinutes())};
-const resetName=()=>{$("nm").value="رسالة "+stamp()};
-resetName();
-$("up").href=GH+"/issues/new?title="+encodeURIComponent("ملفات "+stamp());
-$("upi").href=GH+"/issues/new?title="+encodeURIComponent("صور "+stamp())+"&body="+encodeURIComponent("الصور:\n\n");
-let ISS={};let seen={};try{seen=JSON.parse(localStorage.getItem("ch-seen")||"{}")}catch(e){}
+const stamp=()=>{const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())};
+let ISS={},seen={},timer=null,clicks=0;
+try{seen=JSON.parse(localStorage.getItem("ch-seen")||"{}")}catch(e){}
 const copy=(t,ok,fb)=>{try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
-$("send").addEventListener("click",()=>{
-  let name=($("nm").value||"رسالة "+stamp()).trim();
-  const t=$("tx").value;
-  if(!t.trim()){$("sh").textContent="اكتب أو الصق نص الأول.";return}
-  let url=GH+"/issues/new?title="+encodeURIComponent(name);
-  const short=encodeURIComponent(t).length<6000;
-  if(short)url+="&body="+encodeURIComponent(t);
-  const go=()=>{window.open(url,"_blank","noopener");$("sh").innerHTML=short?"اتفتح GitHub والنص جاهز. دوس <b>Create</b>.":"النص طويل، فاتنسخ. في صفحة GitHub دوس في خانة الكتابة، والصق بـ <b>Cmd+V</b>، وبعدين <b>Create</b>.";resetName()};
-  if(short)go();else copy(t,go,()=>{$("tx").select();$("sh").innerHTML="انسخ النص بـ Cmd+C الأول، وبعدين دوس «احفظه» تاني."});
-});
-$("cp").addEventListener("click",()=>copy($("pr").textContent,()=>{$("cph").textContent="✓ اتنسخ"},()=>{const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cph").textContent="اضغط Cmd+C"}));
+const resetName=()=>{$("nm").value="log "+stamp()};
 const isImg=p=>/\.(png|jpe?g|gif|webp|svg)$/i.test(p),isTxt=p=>/\.(md|txt|json|csv|tsv|html?|js|py|sh|log|xml|ya?ml)$/i.test(p);
+const render=(el,items,isIn)=>{
+  if(!items.length){el.innerHTML='<li class="e">empty</li>';return}
+  el.innerHTML=items.map(f=>{const nw=!seen[f.sha]&&!isIn;return '<li><span class="fn">'+esc(f.path.replace(/^(in|not-in)\//,""))+(nw?' <span class="nw">new</span>':"")+"<small>"+(f.when?esc(new Date(f.when).toLocaleString()):"")+(f.size?" "+Math.max(1,Math.round(f.size/1024))+" KB":"")+'</small></span><button data-p="'+esc(f.path)+'" data-s="'+esc(f.sha)+'">view</button></li>'}).join("");
+};
 const show=async p=>{
-  $("view").hidden=false;$("vt").textContent=p;const vb=$("vb");vb.textContent="بيحمّل…";
+  $("view").hidden=false;$("vt").textContent=p;const vb=$("vb");vb.textContent="…";
   const im=p.match(/^#(\d+)/);
-  if(im){const x=ISS["#"+im[1]];vb.innerHTML='<pre></pre><a class="btn" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">افتحها على GitHub (والملفات المرفقة)</a>';vb.firstChild.textContent=x?(x.body||"(من غير نص، فيها ملفات بس)"):"";
+  if(im){const x=ISS["#"+im[1]];vb.innerHTML='<pre></pre><a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">open</a>';vb.firstChild.textContent=x?(x.body||"(attachments only)"):"";
     const imgs=x&&x.body?[...x.body.matchAll(/https:\/\/(?:github\.com\/user-attachments\/assets\/[\w-]+|[\w.-]*githubusercontent\.com\/[^\s)"'<>]+)/g)].map(m=>m[0]):[];
-    if(imgs.length){const g=document.createElement("div");g.style.cssText="display:grid;gap:10px;margin:10px 0";imgs.forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";i.style.maxWidth="100%";g.appendChild(i)});vb.insertBefore(g,vb.children[1])}$("view").scrollIntoView({behavior:"smooth"});return}
+    if(imgs.length){const g=document.createElement("div");g.style.cssText="display:grid;gap:10px;margin:10px 0";imgs.forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";g.appendChild(i)});vb.insertBefore(g,vb.children[1])}
+    $("view").scrollIntoView({behavior:"smooth"});return}
   const u=RAW+p.split("/").map(encodeURIComponent).join("/");
-  if(isImg(p)){vb.innerHTML='<img alt="" src="'+esc(u)+'">';}
-  else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="مقدرتش أحمّله."}}
-  else vb.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+esc(GH+"/blob/"+B+"/"+p)+'">افتحه أو نزّله من GitHub</a>';
+  if(isImg(p))vb.innerHTML='<img alt="" src="'+esc(u)+'">';
+  else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="load failed"}}
+  else vb.innerHTML='<a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/blob/"+B+"/"+p)+'">open</a>';
   $("view").scrollIntoView({behavior:"smooth"});
 };
-const render=(el,items,isIn)=>{
-  if(!items.length){el.innerHTML='<li class="empty">'+(isIn?"لسه مفيش حاجة. ابعت أول نص أو ملف.":"لسه مفيش ردود.")+"</li>";return}
-  el.innerHTML=items.map(f=>{const nw=!seen[f.sha]&&!isIn;return '<li><span class="fn">'+esc(f.path.replace(/^(in|not-in)\//,""))+(nw?' <span class="new">جديد</span>':"")+"<small>"+(f.when?new Date(f.when).toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"})+" · رسالة":"")+(f.size?Math.max(1,Math.round(f.size/1024))+" ك.ب":"")+'</small></span><button class="ghost sm" data-p="'+esc(f.path)+'" data-s="'+esc(f.sha)+'">اعرض</button></li>'}).join("");
-};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){seen[b.dataset.s]=1;try{localStorage.setItem("ch-seen",JSON.stringify(seen))}catch(x){}show(b.dataset.p);b.parentElement.querySelector(".new")?.remove()}});
 const load=async()=>{
-  $("st").textContent="بيحدّث…";
+  $("st").textContent="sync…";
   try{
     const r=await fetch("https://api.github.com/repos/"+R+"/git/trees/"+B+"?recursive=1",{cache:"no-store"});
-    if(r.status===403){$("st").textContent="GitHub وقّف التحديث التلقائي مؤقتاً (حد الزيارات). جرّب بعد شوية.";return}
+    if(r.status===403){$("st").textContent="sync: rate-limited, retry later";return}
     const j=await r.json();const all=(j.tree||[]).filter(x=>x.type==="blob"&&!/\/(README\.md|\.last-read|\.gitkeep)$/.test(x.path));
     const sort=a=>a.sort((x,y)=>y.path.localeCompare(x.path));
     let iss=[];try{const ri=await fetch("https://api.github.com/repos/"+R+"/issues?state=all&per_page=50",{cache:"no-store"});if(ri.ok)iss=(await ri.json()).filter(x=>!x.pull_request)}catch(e){}
     ISS={};iss.forEach(x=>ISS["#"+x.number]=x);
-    const inItems=iss.map(x=>({path:"#"+x.number+" "+x.title,sha:"i"+x.number+x.updated_at,size:0,when:x.created_at})).concat(sort(all.filter(x=>x.path.startsWith("in/"))));
-    render($("l-in"),inItems,true);
+    render($("l-in"),iss.map(x=>({path:"#"+x.number+" "+x.title,sha:"i"+x.number+x.updated_at,size:0,when:x.created_at})).concat(sort(all.filter(x=>x.path.startsWith("in/")))),true);
     render($("l-out"),sort(all.filter(x=>x.path.startsWith("not-in/"))),false);
-    const d=new Date();$("st").textContent="آخر تحديث "+pad(d.getHours())+":"+pad(d.getMinutes())+" · بيتحدّث تلقائي كل دقيقتين ونص";
-  }catch(e){$("st").textContent="مفيش اتصال بـ GitHub دلوقتي."}
+    const d=new Date();$("st").textContent="sync: "+pad(d.getHours())+":"+pad(d.getMinutes())+" · auto 150s";
+  }catch(e){$("st").textContent="sync: offline"}
 };
+const open=()=>{document.body.classList.add("o");document.title="·";resetName();
+  $("up").href=GH+"/issues/new?title="+encodeURIComponent("file "+stamp());
+  $("upi").href=GH+"/issues/new?title="+encodeURIComponent("img "+stamp());
+  load();if(!timer)timer=setInterval(()=>{if(!document.hidden&&document.body.classList.contains("o"))load()},150000)};
+const lock=()=>{document.body.classList.remove("o");document.title="502 Bad Gateway";if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
+if(location.hash==="#"+KEY)open();
+$("ng").addEventListener("click",()=>{clicks++;setTimeout(()=>{clicks=0},1500);if(clicks>=3){clicks=0;open()}});
+$("lk").addEventListener("click",lock);
 $("rf").addEventListener("click",load);
-load();
-const tm=setInterval(()=>{if(!document.hidden)load()},150000);
+$("send").addEventListener("click",()=>{
+  const name=($("nm").value||"log "+stamp()).trim(),t=$("tx").value;
+  if(!t.trim()){$("sh").textContent="empty.";return}
+  let url=GH+"/issues/new?title="+encodeURIComponent(name);
+  const short=encodeURIComponent(t).length<6000;if(short)url+="&body="+encodeURIComponent(t);
+  const go=()=>{window.open(url,"_blank","noopener");$("sh").textContent=short?"opened prefilled → Create.":"copied → paste with Cmd+V → Create.";resetName()};
+  if(short)go();else copy(t,go,()=>{$("tx").select();$("sh").textContent="copy with Cmd+C first, then push again."});
+});
+$("cp").addEventListener("click",()=>copy($("pr").textContent,()=>{$("cph").textContent="copied"},()=>{const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cph").textContent="Cmd+C"}));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){seen[b.dataset.s]=1;try{localStorage.setItem("ch-seen",JSON.stringify(seen))}catch(x){}show(b.dataset.p);b.parentElement.querySelector(".nw")?.remove()}});
 }
 </script>
 </body>
