@@ -79,9 +79,10 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--in);outline-offs
       <textarea id="tx" placeholder="الصق هنا أي نص…"></textarea>
       <div class="row">
         <button class="main" id="send">ابعته في in</button>
+        <a class="btn ghost" id="upi" target="_blank" rel="noopener">ابعت صور</a>
         <a class="btn ghost" id="up" target="_blank" rel="noopener">ابعت ملفات</a>
       </div>
-      <p class="hint" id="sh">بيشتغل بأي حساب GitHub (زي EDU-GPS)، ومن غير دعوات. «ابعته» بيفتح رسالة جديدة على GitHub والنص جاهز، دوس <b>Create</b>. لو النص طويل، هيتنسخ وتلصقه بـ Cmd+V. «ابعت ملفات»: اسحب الملفات جوه خانة الكتابة (صور، PDF، zip، Word، Excel…)، لحد 25 ميجا للملف. أي نوع تاني اضغطه zip.</p>
+      <p class="hint" id="sh">بيشتغل بأي حساب GitHub (زي EDU-GPS)، ومن غير دعوات. «ابعته» بيفتح رسالة جديدة على GitHub والنص جاهز، دوس <b>Create</b>. لو النص طويل، هيتنسخ وتلصقه بـ Cmd+V. «ابعت صور»: صوّر الشاشة (Cmd+Shift+4 أو Cmd+Ctrl+Shift+4 للنسخ)، والصق الصورة بـ Cmd+V في خانة الكتابة، أو اسحبها جواها، وبعدين <b>Create</b>. أنا بقرا الصور نفسها. «ابعت ملفات»: اسحب الملفات جوه خانة الكتابة (صور، PDF، zip، Word، Excel…)، لحد 25 ميجا للملف. أي نوع تاني اضغطه zip.</p>
       <ul class="list" id="l-in"><li class="empty">بيحمّل…</li></ul>
     </section>
     <section class="slot out" aria-labelledby="h-out">
@@ -108,12 +109,12 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:14px;direction:ltr;unico
       <p class="hint">الصقه في أول المحادثة. بعدها كل ما تكتب «القناة»، هقرا الجديد في in وأرد في not in. لازم تكون محادثة فيها أدوات GitHub وعلى نفس الأكاونت.</p>
       <pre id="pr">افتح القناة: المستودع ymagdyyusuf/Lattext على GitHub.
 
-- in = رسائلي إليك: الـ Issues في المستودع (نصوص وملفات مرفقة)، وأي ملف في مجلد in.
+- in = رسائلي إليك: الـ Issues في المستودع (نصوص، وصور، وملفات مرفقة)، وأي ملف في مجلد in.
 - مجلد not-in = ردودك وملفاتك لي.
 
 كل مرة أكتب «القناة»:
 ١. أضف المستودع لجلستك واسحب آخر نسخة.
-٢. اقرأ كل رسالة جديدة منذ آخر مرة، بالترتيب حسب الوقت: نص كل Issue وكل الملفات المرفقة فيه (نزّلها وافتحها)، وأي ملف جديد في مجلد in.
+٢. اقرأ كل رسالة جديدة منذ آخر مرة، بالترتيب حسب الوقت: نص كل Issue وكل الصور والملفات المرفقة فيه (نزّلها وافتحها، واقرأ الصور نفسها)، وأي ملف جديد في مجلد in.
 ٣. نفّذ المطلوب، واكتب ردك في المحادثة.
 ٤. احفظ نسخة من ردك في not-in باسم فيه التاريخ والوقت، وأي ملف تنتجه لي، وارفعه.
 ٥. سجّل رقم آخر رسالة قرأتها في not-in/.last-read حتى لا تكرر.
@@ -137,6 +138,7 @@ const stamp=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+
 const resetName=()=>{$("nm").value="رسالة "+stamp()};
 resetName();
 $("up").href=GH+"/issues/new?title="+encodeURIComponent("ملفات "+stamp());
+$("upi").href=GH+"/issues/new?title="+encodeURIComponent("صور "+stamp())+"&body="+encodeURIComponent("الصور:\n\n");
 let ISS={};let seen={};try{seen=JSON.parse(localStorage.getItem("ch-seen")||"{}")}catch(e){}
 const copy=(t,ok,fb)=>{try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
 $("send").addEventListener("click",()=>{
@@ -154,7 +156,9 @@ const isImg=p=>/\.(png|jpe?g|gif|webp|svg)$/i.test(p),isTxt=p=>/\.(md|txt|json|c
 const show=async p=>{
   $("view").hidden=false;$("vt").textContent=p;const vb=$("vb");vb.textContent="بيحمّل…";
   const im=p.match(/^#(\d+)/);
-  if(im){const x=ISS["#"+im[1]];vb.innerHTML='<pre></pre><a class="btn" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">افتحها على GitHub (والملفات المرفقة)</a>';vb.firstChild.textContent=x?(x.body||"(من غير نص، فيها ملفات بس)"):"";$("view").scrollIntoView({behavior:"smooth"});return}
+  if(im){const x=ISS["#"+im[1]];vb.innerHTML='<pre></pre><a class="btn" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">افتحها على GitHub (والملفات المرفقة)</a>';vb.firstChild.textContent=x?(x.body||"(من غير نص، فيها ملفات بس)"):"";
+    const imgs=x&&x.body?[...x.body.matchAll(/https:\/\/(?:github\.com\/user-attachments\/assets\/[\w-]+|[\w.-]*githubusercontent\.com\/[^\s)"'<>]+)/g)].map(m=>m[0]):[];
+    if(imgs.length){const g=document.createElement("div");g.style.cssText="display:grid;gap:10px;margin:10px 0";imgs.forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";i.style.maxWidth="100%";g.appendChild(i)});vb.insertBefore(g,vb.children[1])}$("view").scrollIntoView({behavior:"smooth"});return}
   const u=RAW+p.split("/").map(encodeURIComponent).join("/");
   if(isImg(p)){vb.innerHTML='<img alt="" src="'+esc(u)+'">';}
   else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="مقدرتش أحمّله."}}
