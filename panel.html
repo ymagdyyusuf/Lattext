@@ -190,5 +190,12 @@ details.cfg{border-radius:12px;border-color:#e3dfd3!important;overflow:hidden}
 details.cfg summary{background:#fbfaf6!important;color:#3d3929!important;font-family:ui-serif,Georgia,serif;font-weight:500!important}
 </style>
 <style>.tabs a{padding:6px 14px;color:#8a8473;text-decoration:none;border-radius:8px 8px 0 0;font-size:12px}.tabs a:hover{color:#c96442;background:#fdf7f3}.tabs a:focus-visible{outline:2px solid #d97757}</style>
+<script>
+{
+const m=location.pathname.match(/\/Lattext\/([0-9a-f]{40})\/([\w.-]+\.html)/);
+const chk=()=>fetch("https://api.github.com/repos/ymagdyyusuf/Lattext/commits/main",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&m&&j.sha!==m[1])location.replace("https://raw.githack.com/ymagdyyusuf/Lattext/"+j.sha+"/"+m[2]+location.search+location.hash)}).catch(()=>{});
+chk();setInterval(()=>{if(!document.hidden)chk()},120000);
+}
+</script>
 </body>
 </html>
