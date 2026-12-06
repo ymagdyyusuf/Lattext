@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القناة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wght@700;800&display=swap">
+<style>
+/* VOICE work: a two-slot mailbox between Yusuf and Claude
+   IDEA a post office counter with two slots: in, and not in
+   PICTURE the two live slots side by side, files dropping in
+   COLOUR white, black ink, signal red for "in", deep green for "not in"
+   TYPE IBM Plex Sans Arabic + Archivo numerals
+   LAYOUT title, two columns (stack on phone), prompt block below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f5f5,#181818);--in:#e4002b;--out:light-dark(#0a6b4f,#3fc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-top:8px solid var(--ink)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0}
+.sub{color:var(--mut);margin:6px 0 0}
+.live{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
+.dotl{width:10px;height:10px;border-radius:50%;background:var(--out);display:inline-block;margin-inline-end:6px;animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.3}}
+a{color:inherit}
+.warn{border-inline-start:4px solid var(--in);padding:8px 14px;background:color-mix(in srgb,var(--in) 7%,var(--bg));margin-top:14px;font-size:15px}
+</style>
+<header class="band">
+  <div class="wrap">
+    <h1>القناة: in و not in</h1>
+    <p class="sub"><b>in</b>: أي نص أو ملف منك ليّا. <b>not in</b>: ردودي وملفاتي ليك. كله محفوظ كملفات في <code>ymagdyyusuf/Lattext</code>.</p>
+    <div class="live"><span><span class="dotl"></span><span id="st">بيتحدّث تلقائي كل دقيقة ونص</span></span><button class="ghost sm" id="rf">حدّث دلوقتي</button><a href="index.html">← لوحة النقل</a></div>
+    <div class="warn">المستودع <b>عام</b>: أي حد يعرف اسمه يقدر يشوف الملفات. متحطش فيه باسوردات ولا أرقام حسابات.</div>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.slot{border:3px solid var(--ink);padding:18px}
+.slot.in{border-color:var(--in)}
+.slot.out{border-color:var(--out)}
+h2{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.badge{font:800 14px Archivo,sans-serif;color:#fff;padding:2px 10px;border-radius:99px}
+.in .badge{background:var(--in)}.out .badge{background:var(--out)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;font:16px "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input{direction:ltr;text-align:left;min-height:44px}
+textarea{min-height:180px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--in);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button,.btn{font:700 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.in button.main{background:var(--in);border-color:var(--in);color:#fff}
+.ghost{background:transparent!important;color:var(--ink)!important}
+.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+.list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fn{font:14px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.fn small{display:block;color:var(--mut);font-family:"IBM Plex Sans Arabic",sans-serif}
+.empty{color:var(--mut);padding:12px 0}
+.new{color:var(--in);font-weight:700}
+</style>
+<main class="band">
+  <div class="wrap cols">
+    <section class="slot in" aria-labelledby="h-in">
+      <h2 id="h-in"><span class="badge">in</span> منك ليّا</h2>
+      <label for="nm">اسم الملف</label>
+      <input id="nm" autocomplete="off">
+      <label for="tx">النص (مثلاً رد Claude)</label>
+      <textarea id="tx" placeholder="الصق هنا أي نص…"></textarea>
+      <div class="row">
+        <button class="main" id="send">احفظه في in</button>
+        <a class="btn ghost" id="up" target="_blank" rel="noopener">ارفع ملفات (أي نوع)</a>
+      </div>
+      <p class="hint" id="sh">«احفظه» بيفتح GitHub والنص جاهز، دوس <b>Commit changes</b>. لو النص طويل، هيتنسخ وتلصقه بـ Cmd+V. ورفع الملفات: صور وPDF وzip، لحد 25 ميجا للملف.</p>
+      <ul class="list" id="l-in"><li class="empty">بيحمّل…</li></ul>
+    </section>
+    <section class="slot out" aria-labelledby="h-out">
+      <h2 id="h-out"><span class="badge">not in</span> مني ليك</h2>
+      <p class="hint">ردودي وملفاتي بتظهر هنا. دوس على أي ملف عشان تشوفه.</p>
+      <ul class="list" id="l-out"><li class="empty">بيحمّل…</li></ul>
+    </section>
+  </div>
+</main>
+
+<style>
+.view{border-top:4px solid var(--ink);margin-top:8px}
+.view pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:16px;font:15px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;max-height:520px;overflow:auto}
+.view img{max-width:100%;border:1px solid var(--line)}
+.prompt pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:16px;font:15px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h3{font-size:22px;margin:22px 0 6px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="view" id="view" hidden><h3 id="vt"></h3><div id="vb"></div></div>
+    <div class="prompt">
+      <h3>برومبت القناة: افتحه في أي محادثة</h3>
+      <p class="hint">الصقه في أول المحادثة. بعدها كل ما تكتب «القناة»، هقرا الجديد في in وأرد في not in. لازم تكون محادثة فيها أدوات GitHub وعلى نفس الأكاونت.</p>
+      <pre id="pr">افتح القناة: المستودع ymagdyyusuf/Lattext على GitHub.
+
+- مجلد in = رسائلي وملفاتي إليك (نصوص، صور، PDF، أي نوع).
+- مجلد not-in = ردودك وملفاتك لي.
+
+كل مرة أكتب «القناة»:
+١. أضف المستودع لجلستك واسحب آخر نسخة.
+٢. اقرأ كل ملف جديد في in منذ آخر مرة، بالترتيب حسب الوقت، وافهمه كله (النصوص والصور والملفات).
+٣. نفّذ المطلوب، واكتب ردك في المحادثة.
+٤. احفظ نسخة من ردك في not-in باسم فيه التاريخ والوقت، وأي ملف تنتجه لي، وارفعه.
+٥. سجّل آخر ملف قرأته في not-in/.last-read حتى لا تكرر.
+
+قواعد:
+- لا تحذف ولا تعدّل أي ملف في in.
+- المستودع عام: لا تكتب أسراراً أو كلمات مرور في not-in.
+- لا تغيّر index.html أو channel.html إلا لو طلبت.</pre>
+      <div class="row"><button id="cp">انسخ البرومبت</button><span class="hint" id="cph"></span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const R="ymagdyyusuf/Lattext",B="main",GH="https://github.com/"+R,RAW="https://raw.githubusercontent.com/"+R+"/"+B+"/";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const stamp=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"_"+pad(d.getHours())+pad(d.getMinutes())};
+const resetName=()=>{$("nm").value=stamp()+"_note.md"};
+resetName();
+$("up").href=GH+"/upload/"+B+"/in";
+let seen={};try{seen=JSON.parse(localStorage.getItem("ch-seen")||"{}")}catch(e){}
+const copy=(t,ok,fb)=>{try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+$("send").addEventListener("click",()=>{
+  let name=($("nm").value||stamp()+"_note.md").trim().replace(/^\/+|^in\//,"").replace(/[^\w.\-؀-ۿ]+/g,"_");
+  const t=$("tx").value;
+  if(!t.trim()){$("sh").textContent="اكتب أو الصق نص الأول.";return}
+  let url=GH+"/new/"+B+"/in?filename="+encodeURIComponent(name);
+  const short=encodeURIComponent(t).length<6000;
+  if(short)url+="&value="+encodeURIComponent(t);
+  const go=()=>{window.open(url,"_blank","noopener");$("sh").innerHTML=short?"اتفتح GitHub والنص جاهز. دوس <b>Commit changes</b>.":"النص طويل، فاتنسخ. في صفحة GitHub دوس في خانة الكتابة، والصق بـ <b>Cmd+V</b>، وبعدين <b>Commit changes</b>.";resetName()};
+  if(short)go();else copy(t,go,()=>{$("tx").select();$("sh").innerHTML="انسخ النص بـ Cmd+C الأول، وبعدين دوس «احفظه» تاني."});
+});
+$("cp").addEventListener("click",()=>copy($("pr").textContent,()=>{$("cph").textContent="✓ اتنسخ"},()=>{const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cph").textContent="اضغط Cmd+C"}));
+const isImg=p=>/\.(png|jpe?g|gif|webp|svg)$/i.test(p),isTxt=p=>/\.(md|txt|json|csv|tsv|html?|js|py|sh|log|xml|ya?ml)$/i.test(p);
+const show=async p=>{
+  $("view").hidden=false;$("vt").textContent=p;const vb=$("vb");vb.textContent="بيحمّل…";
+  const u=RAW+p.split("/").map(encodeURIComponent).join("/");
+  if(isImg(p)){vb.innerHTML='<img alt="" src="'+esc(u)+'">';}
+  else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="مقدرتش أحمّله."}}
+  else vb.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+esc(GH+"/blob/"+B+"/"+p)+'">افتحه أو نزّله من GitHub</a>';
+  $("view").scrollIntoView({behavior:"smooth"});
+};
+const render=(el,items,isIn)=>{
+  if(!items.length){el.innerHTML='<li class="empty">'+(isIn?"لسه مفيش حاجة. ابعت أول نص أو ملف.":"لسه مفيش ردود.")+"</li>";return}
+  el.innerHTML=items.map(f=>{const nw=!seen[f.sha]&&!isIn;return '<li><span class="fn">'+esc(f.path.replace(/^(in|not-in)\//,""))+(nw?' <span class="new">جديد</span>':"")+"<small>"+(f.size?Math.max(1,Math.round(f.size/1024))+" ك.ب":"")+'</small></span><button class="ghost sm" data-p="'+esc(f.path)+'" data-s="'+esc(f.sha)+'">اعرض</button></li>'}).join("");
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){seen[b.dataset.s]=1;try{localStorage.setItem("ch-seen",JSON.stringify(seen))}catch(x){}show(b.dataset.p);b.parentElement.querySelector(".new")?.remove()}});
+const load=async()=>{
+  $("st").textContent="بيحدّث…";
+  try{
+    const r=await fetch("https://api.github.com/repos/"+R+"/git/trees/"+B+"?recursive=1",{cache:"no-store"});
+    if(r.status===403){$("st").textContent="GitHub وقّف التحديث التلقائي مؤقتاً (حد الزيارات). جرّب بعد شوية.";return}
+    const j=await r.json();const all=(j.tree||[]).filter(x=>x.type==="blob"&&!/\/(README\.md|\.last-read|\.gitkeep)$/.test(x.path));
+    const sort=a=>a.sort((x,y)=>y.path.localeCompare(x.path));
+    render($("l-in"),sort(all.filter(x=>x.path.startsWith("in/"))),true);
+    render($("l-out"),sort(all.filter(x=>x.path.startsWith("not-in/"))),false);
+    const d=new Date();$("st").textContent="آخر تحديث "+pad(d.getHours())+":"+pad(d.getMinutes())+" · بيتحدّث تلقائي كل دقيقة ونص";
+  }catch(e){$("st").textContent="مفيش اتصال بـ GitHub دلوقتي."}
+};
+$("rf").addEventListener("click",load);
+load();
+const tm=setInterval(()=>{if(!document.hidden)load()},90000);
+}
+</script>
+</body>
+</html>
