@@ -4,84 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>502 Bad Gateway</title>
+<title>RIP Queue Monitor — Prepress</title>
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:#000;font:16px/1.5 "Times New Roman",Times,serif;overflow-x:clip}
-#d{padding:8px 16px}
-#d h1{text-align:center;font-size:2em;margin:.67em 0}
-#d hr{border:0;border-top:1px solid #aaa}
-#d center{font-size:16px}
-#d pre{font:12px/1.4 monospace;color:#888;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:40px}
-#a{display:none}
-body.o #d{display:none}
-body.o #a{display:block}
+body{margin:0;background:#e9ebee;color:#1f2328;font:13px/1.45 "Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+.bar{background:#2b3a4a;color:#dfe6ee;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:7px max(2vw,10px);font-size:12px}
+.bar b{font-size:13px;color:#fff;font-weight:600}
+.bar .sp{flex:1}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cb85c;margin-inline-end:5px;vertical-align:middle}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;background:#d4d8dd;padding:4px max(2vw,10px) 0;border-bottom:1px solid #b9bfc6}
+.tabs span{padding:5px 12px;background:#c5cad0;color:#444;border:1px solid #b9bfc6;border-bottom:0;font-size:12px}
+.tabs span.on{background:#fff;color:#111}
+main{padding:10px max(2vw,10px) 30px}
 </style>
 </head>
 <body>
-<div id="d">
-<h1>502 Bad Gateway</h1>
-<hr>
-<center id="ng">nginx/1.18.0 (Ubuntu)</center>
-<pre>upstream prematurely closed connection while reading response header from upstream
-client: 10.0.3.41, server: _, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:8080/"
-build: stale-cache (artifact missing) · rev unknown</pre>
-</div>
+<div class="bar"><b>RIP Queue Monitor</b><span>Prepress · Station 3</span><span><span class="led"></span>Suprasetter A75 — Idle</span><span>Spool: <span id="st">idle</span></span><span class="sp"></span><span>v4.12.7</span></div>
+<div class="tabs"><span class="on">Queues</span><span>Devices</span><span>Profiles</span><span>Reports</span><span>Settings</span></div>
 
 <style>
-#a{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:#0d0f12;color:#c9d1d9;min-height:100vh;padding:20px max(4vw,14px)}
-#a .w{max-width:1180px;margin:0 auto}
-#a .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#6e7681;font-size:13px;border-bottom:1px solid #21262d;padding-bottom:10px}
-#a .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
-@media(max-width:760px){#a .cols{grid-template-columns:minmax(0,1fr)}}
-#a .s{border:1px solid #30363d;padding:14px}
-#a h2{font-size:15px;margin:0 0 8px;color:#8b949e;font-weight:600}
-#a input,#a textarea{width:100%;font:15px ui-monospace,Menlo,monospace;padding:9px 10px;border:1px solid #30363d;border-radius:4px;background:#010409;color:#c9d1d9}
-#a input{min-height:42px}
-#a textarea{min-height:160px;resize:vertical}
-#a input:focus,#a textarea:focus{outline:2px solid #388bfd;outline-offset:0}
-#a .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#a button,#a .b{font:600 14px ui-monospace,Menlo,monospace;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid #30363d;background:#21262d;color:#c9d1d9;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-#a button:hover,#a .b:hover{border-color:#8b949e}
-#a button:focus-visible,#a .b:focus-visible{outline:2px solid #388bfd;outline-offset:2px}
-#a .h{font-size:13px;color:#6e7681;margin:8px 0 0}
-#a ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #21262d}
-#a li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #21262d}
-#a .fn{font-size:13px;overflow-wrap:anywhere}
-#a .fn small{display:block;color:#6e7681}
-#a .nw{color:#f0883e}
-#a .e{color:#6e7681;padding:10px 0}
-#a pre{white-space:pre-wrap;background:#010409;border:1px solid #30363d;padding:12px;font:14px/1.6 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto;overflow-wrap:anywhere}
-#a img{max-width:100%;border:1px solid #30363d}
-#a h3{font-size:14px;color:#8b949e;margin:22px 0 6px;font-weight:600}
-#a a{color:#58a6ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pnl{background:#fff;border:1px solid #b9bfc6}
+.pnl h2{margin:0;font-size:12px;font-weight:600;background:#f3f4f6;border-bottom:1px solid #d0d4d9;padding:6px 10px;color:#333;display:flex;align-items:center;gap:8px}
+.pnl h2 .c{color:#777;font-weight:400}
+.body{padding:10px}
+label{display:block;font-size:12px;color:#555;margin:6px 0 3px}
+input,textarea{width:100%;font:13px "Segoe UI",Tahoma,Arial,sans-serif;padding:6px 8px;border:1px solid #a9b0b8;border-radius:2px;background:#fff;color:#111}
+input{min-height:32px}
+textarea{min-height:120px;resize:vertical;font-family:Consolas,Menlo,monospace;font-size:12px}
+input:focus,textarea:focus{outline:2px solid #4a90d9;outline-offset:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button,.b{font:12px "Segoe UI",Tahoma,Arial,sans-serif;min-height:30px;padding:0 12px;border:1px solid #9aa2ab;border-radius:2px;background:linear-gradient(#fdfdfd,#e6e8eb);color:#111;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.b:hover{border-color:#5f6b77}
+button:focus-visible,.b:focus-visible{outline:2px solid #4a90d9;outline-offset:1px}
+.note{font-size:11px;color:#777;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-weight:600;color:#555;background:#f7f8f9;border-bottom:1px solid #d0d4d9;padding:5px 8px}
+td{border-bottom:1px solid #eceef0;padding:5px 8px;vertical-align:middle}
+td.n{font-family:Consolas,Menlo,monospace;overflow-wrap:anywhere}
+td.t{white-space:nowrap;color:#666}
+tr.nw td.n::after{content:" ●";color:#d9822b}
+tr:hover td{background:#f4f8fc}
+.tw{max-height:360px;overflow:auto}
+.empty td{color:#888}
 </style>
-<div id="a">
-<div class="w">
-  <div class="top"><span id="st">sync: idle</span><button id="rf">refresh</button><button id="lk">lock</button></div>
-  <div class="cols">
-    <section class="s">
-      <h2>in</h2>
-      <input id="nm" autocomplete="off" aria-label="title">
-      <textarea id="tx" style="margin-top:8px" aria-label="text" placeholder="paste…"></textarea>
-      <div class="row">
-        <button id="send">push text</button>
-        <a class="b" id="upi" target="_blank" rel="noopener">push image</a>
-        <a class="b" id="up" target="_blank" rel="noopener">push file</a>
+<main>
+  <div class="grid">
+    <section class="pnl">
+      <h2>Inbound spool <span class="c" id="cin"></span></h2>
+      <div class="body">
+        <label for="nm">Job name</label>
+        <input id="nm" autocomplete="off">
+        <label for="tx">Job ticket / notes</label>
+        <textarea id="tx" placeholder=""></textarea>
+        <div class="row">
+          <button id="send">Submit ticket</button>
+          <a class="b" id="upi" target="_blank" rel="noopener">Attach proof</a>
+          <a class="b" id="up" target="_blank" rel="noopener">Attach file</a>
+          <button id="rf">Refresh</button>
+        </div>
+        <p class="note" id="sh">Tickets open in the job tracker. Long tickets are copied to clipboard (Cmd+V). Proofs: paste or drop image, wait, Create. Files ≤ 25 MB, other types as .zip.</p>
       </div>
-      <p class="h" id="sh">text → opens prefilled, then Create (long text is copied: Cmd+V). image → Cmd+V or drop into the box, wait for upload, Create. file → drop any file ≤25 MB, zip other types.</p>
-      <ul id="l-in"><li class="e">…</li></ul>
+      <div class="tw"><table><thead><tr><th>Job</th><th>Received</th><th></th></tr></thead><tbody id="l-in"><tr class="empty"><td colspan="3">Loading…</td></tr></tbody></table></div>
     </section>
-    <section class="s">
-      <h2>not in</h2>
-      <p class="h">click view.</p>
-      <ul id="l-out"><li class="e">…</li></ul>
+    <section class="pnl">
+      <h2>Outbound spool <span class="c" id="cout"></span></h2>
+      <div class="tw"><table><thead><tr><th>Job</th><th>Size</th><th></th></tr></thead><tbody id="l-out"><tr class="empty"><td colspan="3">Loading…</td></tr></tbody></table></div>
     </section>
   </div>
-  <div id="view" hidden><h3 id="vt"></h3><div id="vb"></div></div>
-  <h3>session prompt</h3>
-  <pre id="pr">Open the channel: GitHub repository ymagdyyusuf/Lattext.
+
+<style>
+#view{margin-top:10px}
+#view pre,.cfg pre{margin:0;white-space:pre-wrap;font:12px/1.6 Consolas,Menlo,monospace;max-height:480px;overflow:auto;overflow-wrap:anywhere;padding:10px;background:#fbfbfc}
+#view img{max-width:100%;border:1px solid #d0d4d9;display:block}
+details.cfg{margin-top:10px;background:#fff;border:1px solid #b9bfc6}
+details.cfg summary{cursor:pointer;font-size:12px;font-weight:600;background:#f3f4f6;padding:6px 10px;color:#333;min-height:30px;display:flex;align-items:center}
+.foot{font-size:11px;color:#888;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+</style>
+  <section class="pnl" id="view" hidden><h2>Job details <span class="c" id="vt"></span><span style="flex:1"></span><button id="vx">Close</button></h2><div id="vb"></div></section>
+
+  <details class="cfg">
+    <summary>Device profile — station3.cfg</summary>
+    <pre id="pr">Open the channel: GitHub repository ymagdyyusuf/Lattext.
 
 - in = my messages to you: the repository's Issues (text, images, attached files), plus any file in the in/ folder.
 - not-in = your replies and files for me.
@@ -96,74 +102,76 @@ Every time I write "channel":
 Rules:
 - Never delete, edit or close any message or file in in.
 - The repository is public: never write secrets or passwords in not-in.
-- Keep file names and titles neutral.
+- Keep file names and titles neutral (like job-YYYYMMDD-HHMM).
 - Do not change index.html, panel.html or channel.html unless I ask.</pre>
-  <div class="row"><button id="cp">copy prompt</button><span class="h" id="cph"></span></div>
-</div>
-</div>
+    <div class="row" style="padding:0 10px 10px"><button id="cp">Copy profile</button><span class="note" id="cph"></span></div>
+  </details>
+  <div class="foot"><span>Spooler 4.12.7</span><span>Auto-refresh 150 s</span><span>Esc closes details</span></div>
+</main>
 
 <script>
 {
-const KEY="x7",R="ymagdyyusuf/Lattext",B="main",GH="https://github.com/"+R,RAW="https://raw.githubusercontent.com/"+R+"/"+B+"/";
+const R="ymagdyyusuf/Lattext",B="main",GH="https://github.com/"+R,RAW="https://raw.githubusercontent.com/"+R+"/"+B+"/";
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const stamp=()=>{const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())};
-let ISS={},seen={},timer=null,clicks=0;
+let ISS={},seen={};
 try{seen=JSON.parse(localStorage.getItem("ch-seen")||"{}")}catch(e){}
 const copy=(t,ok,fb)=>{try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
-const resetName=()=>{$("nm").value="log "+stamp()};
+const resetName=()=>{$("nm").value="job-"+stamp()};
+const links=()=>{$("up").href=GH+"/issues/new?title="+encodeURIComponent("job-"+stamp()+"-f");$("upi").href=GH+"/issues/new?title="+encodeURIComponent("job-"+stamp()+"-p")};
 const isImg=p=>/\.(png|jpe?g|gif|webp|svg)$/i.test(p),isTxt=p=>/\.(md|txt|json|csv|tsv|html?|js|py|sh|log|xml|ya?ml)$/i.test(p);
-const render=(el,items,isIn)=>{
-  if(!items.length){el.innerHTML='<li class="e">empty</li>';return}
-  el.innerHTML=items.map(f=>{const nw=!seen[f.sha]&&!isIn;return '<li><span class="fn">'+esc(f.path.replace(/^(in|not-in)\//,""))+(nw?' <span class="nw">new</span>':"")+"<small>"+(f.when?esc(new Date(f.when).toLocaleString()):"")+(f.size?" "+Math.max(1,Math.round(f.size/1024))+" KB":"")+'</small></span><button data-p="'+esc(f.path)+'" data-s="'+esc(f.sha)+'">view</button></li>'}).join("");
+const fmt=w=>{const d=new Date(w);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
+const rows=(el,items,isIn)=>{
+  if(!items.length){el.innerHTML='<tr class="empty"><td colspan="3">No jobs</td></tr>';return}
+  el.innerHTML=items.map(f=>{const nw=!seen[f.sha]&&!isIn;return '<tr'+(nw?' class="nw"':"")+'><td class="n">'+esc(f.label)+'</td><td class="t">'+esc(f.meta)+'</td><td><button data-p="'+esc(f.path)+'" data-s="'+esc(f.sha)+'">Open</button></td></tr>'}).join("");
 };
 const show=async p=>{
-  $("view").hidden=false;$("vt").textContent=p;const vb=$("vb");vb.textContent="…";
+  $("view").hidden=false;const vb=$("vb");vb.textContent="Loading…";
   const im=p.match(/^#(\d+)/);
-  if(im){const x=ISS["#"+im[1]];vb.innerHTML='<pre></pre><a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">open</a>';vb.firstChild.textContent=x?(x.body||"(attachments only)"):"";
+  if(im){const x=ISS["#"+im[1]];$("vt").textContent=x?x.title:"";vb.innerHTML='<pre></pre><div class="row" style="padding:0 10px 10px"><a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/issues/"+im[1])+'">Open in tracker</a></div>';vb.firstChild.textContent=x?(x.body||"(attachments only)"):"";
     const imgs=x&&x.body?[...x.body.matchAll(/https:\/\/(?:github\.com\/user-attachments\/assets\/[\w-]+|[\w.-]*githubusercontent\.com\/[^\s)"'<>]+)/g)].map(m=>m[0]):[];
-    if(imgs.length){const g=document.createElement("div");g.style.cssText="display:grid;gap:10px;margin:10px 0";imgs.forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";g.appendChild(i)});vb.insertBefore(g,vb.children[1])}
+    if(imgs.length){const g=document.createElement("div");g.style.cssText="display:grid;gap:8px;padding:10px";imgs.forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";g.appendChild(i)});vb.insertBefore(g,vb.children[1])}
     $("view").scrollIntoView({behavior:"smooth"});return}
+  $("vt").textContent=p.replace(/^(in|not-in)\//,"");
   const u=RAW+p.split("/").map(encodeURIComponent).join("/");
-  if(isImg(p))vb.innerHTML='<img alt="" src="'+esc(u)+'">';
-  else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="load failed"}}
-  else vb.innerHTML='<a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/blob/"+B+"/"+p)+'">open</a>';
+  if(isImg(p))vb.innerHTML='<div style="padding:10px"><img alt="" src="'+esc(u)+'"></div>';
+  else if(isTxt(p)){try{const r=await fetch(u,{cache:"no-store"});vb.innerHTML="<pre></pre>";vb.firstChild.textContent=await r.text()}catch(e){vb.textContent="Spool read error"}}
+  else vb.innerHTML='<div class="row" style="padding:10px"><a class="b" target="_blank" rel="noopener" href="'+esc(GH+"/blob/"+B+"/"+p)+'">Download</a></div>';
   $("view").scrollIntoView({behavior:"smooth"});
 };
 const load=async()=>{
-  $("st").textContent="sync…";
+  $("st").textContent="polling";
   try{
     const r=await fetch("https://api.github.com/repos/"+R+"/git/trees/"+B+"?recursive=1",{cache:"no-store"});
-    if(r.status===403){$("st").textContent="sync: rate-limited, retry later";return}
+    if(r.status===403){$("st").textContent="throttled";return}
     const j=await r.json();const all=(j.tree||[]).filter(x=>x.type==="blob"&&!/\/(README\.md|\.last-read|\.gitkeep)$/.test(x.path));
     const sort=a=>a.sort((x,y)=>y.path.localeCompare(x.path));
     let iss=[];try{const ri=await fetch("https://api.github.com/repos/"+R+"/issues?state=all&per_page=50",{cache:"no-store"});if(ri.ok)iss=(await ri.json()).filter(x=>!x.pull_request)}catch(e){}
     ISS={};iss.forEach(x=>ISS["#"+x.number]=x);
-    render($("l-in"),iss.map(x=>({path:"#"+x.number+" "+x.title,sha:"i"+x.number+x.updated_at,size:0,when:x.created_at})).concat(sort(all.filter(x=>x.path.startsWith("in/")))),true);
-    render($("l-out"),sort(all.filter(x=>x.path.startsWith("not-in/"))),false);
-    const d=new Date();$("st").textContent="sync: "+pad(d.getHours())+":"+pad(d.getMinutes())+" · auto 150s";
-  }catch(e){$("st").textContent="sync: offline"}
+    const inI=iss.map(x=>({path:"#"+x.number,label:"J"+String(x.number).padStart(4,"0")+"  "+x.title,meta:fmt(x.created_at),sha:"i"+x.number+x.updated_at})).concat(sort(all.filter(x=>x.path.startsWith("in/"))).map(f=>({path:f.path,label:f.path.slice(3),meta:Math.max(1,Math.round(f.size/1024))+" KB",sha:f.sha})));
+    const outI=sort(all.filter(x=>x.path.startsWith("not-in/"))).map(f=>({path:f.path,label:f.path.slice(7),meta:Math.max(1,Math.round(f.size/1024))+" KB",sha:f.sha}));
+    rows($("l-in"),inI,true);rows($("l-out"),outI,false);
+    $("cin").textContent="("+inI.length+")";$("cout").textContent="("+outI.length+")";
+    $("st").textContent="ready "+pad(new Date().getHours())+":"+pad(new Date().getMinutes());
+  }catch(e){$("st").textContent="offline"}
 };
-const open=()=>{document.body.classList.add("o");document.title="·";resetName();
-  $("up").href=GH+"/issues/new?title="+encodeURIComponent("file "+stamp());
-  $("upi").href=GH+"/issues/new?title="+encodeURIComponent("img "+stamp());
-  load();if(!timer)timer=setInterval(()=>{if(!document.hidden&&document.body.classList.contains("o"))load()},150000)};
-const lock=()=>{document.body.classList.remove("o");document.title="502 Bad Gateway";if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
-if(location.hash==="#"+KEY)open();
-$("ng").addEventListener("click",()=>{clicks++;setTimeout(()=>{clicks=0},1500);if(clicks>=3){clicks=0;open()}});
-$("lk").addEventListener("click",lock);
+resetName();links();load();
+const tm=setInterval(()=>{if(!document.hidden)load()},150000);
 $("rf").addEventListener("click",load);
+$("vx").addEventListener("click",()=>{$("view").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("view").hidden=true;document.querySelector("details.cfg").open=false}});
 $("send").addEventListener("click",()=>{
-  const name=($("nm").value||"log "+stamp()).trim(),t=$("tx").value;
-  if(!t.trim()){$("sh").textContent="empty.";return}
+  const name=($("nm").value||"job-"+stamp()).trim(),t=$("tx").value;
+  if(!t.trim()){$("sh").textContent="Ticket is empty.";return}
   let url=GH+"/issues/new?title="+encodeURIComponent(name);
   const short=encodeURIComponent(t).length<6000;if(short)url+="&body="+encodeURIComponent(t);
-  const go=()=>{window.open(url,"_blank","noopener");$("sh").textContent=short?"opened prefilled → Create.":"copied → paste with Cmd+V → Create.";resetName()};
-  if(short)go();else copy(t,go,()=>{$("tx").select();$("sh").textContent="copy with Cmd+C first, then push again."});
+  const go=()=>{window.open(url,"_blank","noopener");$("sh").textContent=short?"Ticket opened in tracker. Press Create.":"Ticket copied. Paste with Cmd+V, then Create.";$("tx").value="";resetName();links()};
+  if(short)go();else copy(t,go,()=>{$("tx").select();$("sh").textContent="Copy with Cmd+C, then Submit again."});
 });
-$("cp").addEventListener("click",()=>copy($("pr").textContent,()=>{$("cph").textContent="copied"},()=>{const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cph").textContent="Cmd+C"}));
-document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){seen[b.dataset.s]=1;try{localStorage.setItem("ch-seen",JSON.stringify(seen))}catch(x){}show(b.dataset.p);b.parentElement.querySelector(".nw")?.remove()}});
+$("cp").addEventListener("click",()=>copy($("pr").textContent,()=>{$("cph").textContent="Copied"},()=>{const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cph").textContent="Cmd+C"}));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){seen[b.dataset.s]=1;try{localStorage.setItem("ch-seen",JSON.stringify(seen))}catch(x){}b.closest("tr").classList.remove("nw");show(b.dataset.p)}});
 }
 </script>
 </body>
