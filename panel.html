@@ -43,7 +43,7 @@ button.ok{background:linear-gradient(#eef7ef,#d9eedb);border-color:#7fb386}
 <div class="bar"><b>Maintenance Schedule</b><span>Prepress · Station 3</span><span><span class="led"></span>Migration window open</span><span class="sp"></span><span id="pc"></span></div>
 <div class="tabs"><a href="https://raw.githack.com/ymagdyyusuf/Lattext/main/start.html?p=channel.html">Queues</a><span>Devices</span><span class="on">Maintenance</span><span>Reports</span><span>Settings</span></div>
 <main>
-<section class="pnl"><h2>Work orders <span class="c" id="cnt"></span><span style="flex:1"></span><span class="note">rev 2026-12-07 11:30</span></h2>
+<section class="pnl"><h2>Work orders <span class="c" id="cnt"></span><span style="flex:1"></span><span class="note">rev 2026-12-07 11:35</span></h2>
 <div class="prog"><i id="pg"></i></div>
 <table><thead><tr><th>WO</th><th>Task</th><th class="hide">Owner</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table>
 <p class="note" style="padding:6px 10px;margin:0">Copy ticket copies the work-order text without opening it.</p></section>
@@ -99,18 +99,42 @@ pre:["اختار رسالة واحدة بس وابعتها للجلسة القد
 {n:12,t:"الاستكمال الدقيق + الوكيل الهندسي",s:"next",who:"Claude",
 msg:`الخطوة التالية: الاستكمال الدقيق من حيث توقف العمل قبل مرحلة النقل. لا تنفّذ أي عمل في المشروع قبل موافقتي.
 
-أولاً، وكيل هندسي متخصص:
-١. أنشئ وكيلاً في .claude/agents/git-steward.md، مهمته ضبط العمل هندسياً بحيث يستطيع أي أحد الاستكمال والفهم بدون تعقيد:
-   - كل وحدة عمل تبدأ بفرع خاص بها من station-a، باسم sa/<وصف-قصير>.
-   - تعديلات صغيرة، ولكل تعديل رسالة واضحة: ماذا ولماذا.
-   - قبل الدمج: verify.sh 25 من 25، ومراجعة الفرق.
-   - الدمج في station-a بـ --no-ff، ثم الرفع، ثم ما تقوله قاعدة الفروع في CLAUDE.md (الدمج في pm-052 لو الخيار «معاً»).
-   - مع كل دمج: تحديث HANDOFF.md، وسطر في STATION_A_LOG.md، وسطر قرار DEC، وأي ملف كبير جديد كأجزاء مع بصماته.
-   - لا يحذف فروعاً، ولا يعيد كتابة التاريخ (لا force push).
-   - لا خطوة تعتبر منتهية إلا بعد رفعها على GitHub.
-٢. أضف في CLAUDE.md و WORKFLOW.md: «كل عمل يمر عبر وكيل git-steward». ثم ارفع بنفس الطريقة.
+أولاً: وكيل هندسي يقظ اسمه git-steward
+١. أنشئ الملف .claude/agents/git-steward.md بصيغة الوكلاء المعتادة (name و description و tools في الرأس). الوصف: «يُستدعى قبل كل وحدة عمل وقبل كل دمج، لضبط git والتسليم».
+محتوى الوكيل:
 
-ثانياً، الاسترجاع بهدوء:
+أ) دوره: حارس جودة التسليم. لا يكتب كود المشروع، بل يضمن أن كل تغيير منظم ومتحقق منه ومرفوع ومفهوم لأي شخص يكمل بعدنا.
+
+ب) في بداية أي جلسة:
+   - يسحب station-a و pm-052، ويتأكد أن النسخة المحلية مطابقة لـ GitHub.
+   - يقرأ HANDOFF.md وآخر سطر في STATION_A_LOG.md.
+   - لو وجد تعديلات غير مرفوعة، يبلغني قبل أي عمل.
+
+ج) قبل كل وحدة عمل:
+   - يكتب في سطر واحد: الهدف، والملفات المتوقع تغييرها، وطريقة التحقق.
+   - ينشئ فرعاً من station-a باسم sa/<رقم>-<وصف-قصير>.
+
+د) أثناء العمل:
+   - تعديلات صغيرة، ولكل تعديل رسالة: ماذا تغيّر ولماذا.
+   - لا ملفات كبيرة داخل git: أي ملف أكبر من 50 ميجا يُرفع أجزاءً مع بصماته، على فرع البيانات المكتوب في قاعدة الفروع.
+
+هـ) بوابة إلزامية قبل الدمج:
+   - verify.sh = 25 من 25.
+   - مراجعة الفرق كاملاً: لا ملفات مؤقتة، ولا أسرار، ولا تغييرات خارج الهدف.
+   - لو فشل أي فحص: يتوقف، ولا يدمج، ويشرح لي السبب والخيارات.
+
+و) الدمج والتسليم:
+   - دمج في station-a بـ --no-ff، ثم رفع، ثم تنفيذ قاعدة الفروع في CLAUDE.md.
+   - بعد الرفع: يتأكد أن آخر تعديل على GitHub = آخر تعديل محلي.
+   - يحدّث HANDOFF.md (أين نحن، والخطوة التالية)، ويضيف سطراً في STATION_A_LOG.md (التاريخ، ما تم، آخر تعديل، نتيجة verify.sh)، وسطر قرار DEC لو اتُّخذ قرار.
+
+ز) ممنوع نهائياً: force push، وإعادة كتابة التاريخ، وحذف الفروع، والرفع على فرع غير مسموح في CLAUDE.md، واعتبار أي خطوة منتهية قبل رفعها.
+
+ح) قبل نهاية الجلسة أو امتلاء السياق: يرفع كل شيء ويحدّث HANDOFF.md، بحيث تستطيع أي جلسة جديدة الاستكمال من أول سطر.
+
+٢. أضف في CLAUDE.md و WORKFLOW.md: «كل وحدة عمل تمر عبر وكيل git-steward قبل البدء وقبل الدمج». ثم ارفع هذه الخطوة نفسها عبر الوكيل، كأول تجربة له.
+
+ثانياً: الاسترجاع بهدوء
 ٣. اقرأ HANDOFF.md و STATUS وسجل القرارات، وآخر ما تم قبل بداية النقل (قبل DEC-280).
 ٤. اكتب RESUME.md: ما الذي كان قيد العمل قبل النقل؟ ما المكتمل؟ ما المعلق؟ ما الخطوة التالية بالضبط؟ وهل تأثر أي شيء بالنقل؟ ثم ارفعه عبر git-steward.
 ٥. اعرض علي ملخصاً قصيراً ونقاط القرار، وانتظر موافقتي قبل أي عمل.`,
