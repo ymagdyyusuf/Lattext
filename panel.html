@@ -43,7 +43,7 @@ button.ok{background:linear-gradient(#eef7ef,#d9eedb);border-color:#7fb386}
 <div class="bar"><b>Maintenance Schedule</b><span>Prepress · Station 3</span><span><span class="led"></span>Migration window open</span><span class="sp"></span><span id="pc"></span></div>
 <div class="tabs"><a href="https://raw.githack.com/ymagdyyusuf/Lattext/main/start.html?p=channel.html">Queues</a><span>Devices</span><span class="on">Maintenance</span><span>Reports</span><span>Settings</span></div>
 <main>
-<section class="pnl"><h2>Work orders <span class="c" id="cnt"></span><span style="flex:1"></span><span class="note">rev 2026-12-07 11:44</span></h2>
+<section class="pnl"><h2>Work orders <span class="c" id="cnt"></span><span style="flex:1"></span><span class="note">rev 2026-12-07 12:08</span></h2>
 <div class="prog"><i id="pg"></i></div>
 <table><thead><tr><th>WO</th><th>Task</th><th class="hide">Owner</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table>
 <p class="note" style="padding:6px 10px;margin:0">Copy ticket copies the work-order text without opening it.</p></section>
@@ -66,53 +66,22 @@ const S=[
 {n:9,t:"البصمات النهائية + تنظيف",s:"done",who:"Claude",sum:"FULL_MANIFEST فيه بصمة 64,658 ملف (832 من git + 63,826 من الأرشيف). الأمر python3 -I migration/check_fingerprints.py اتجرّب: 64,656 مطابق، 0 مختلف، 0 ناقص (سجل المحادثة مستثنى). سجل المحادثة اترفع تاني بنسخة 16:44 واتراجع. اتمسحت نسختين الاختبار بس، والمساحة الفاضية 21 جيجا. DEC-284."},
 {n:10,t:"Graphify + فحص البصمات",s:"done",who:"Claude",sum:"خريطة الكود: 5,958 عقدة و10,015 رابط و435 مجموعة من 499 ملف، والتكلفة صفر، وإحصائياتها في migration/GRAPH_STATS.md. سجل المحادثة اترفع آخر مرة (لقطة 17:00)، والـ 25 جزء اتراجعوا. FULL_MANIFEST: 64,661 ملف، والتحقق 64,659 مطابق، 0 مختلف، 0 ناقص. سطر الإقفال اتكتب في HANDOFF. DEC-285. آخر تعديل: pm-052 = d47852e، وdata-archive = 1f77b30. فحص البصمات (7 ديسمبر): أجزاء المجموعة 6 اللي عندك مطابقة لـ data-archive وARCHIVE_MANIFEST، والاختلاف كان قراءة غلط لنص البصمة."},
 {n:11,t:"قاعدة فروع الأكاونت القديم",s:"done",who:"Claude",sum:"اتنفذ الخيار ٢ (فرع فقط) من رسالة WO-10 القديمة: station-a = e3d1d20 (الشغل النشط)، station-a-data = 0b562b2 (فاضي ومعاه ARCHIVE_MANIFEST، والمجموعات بتبدأ بحرف a)، pm-052 = 0499b18 (اتضاف تنبيه بس)، data-archive = 1f77b30 (زي ما هو). restore_bigfiles.sh وsetup.sh بقوا يتعاملوا مع station-a-data. القاعدة اتكتبت في CLAUDE.md وHANDOFF.md، واتعمل STATION_A_LOG.md، وDEC-286. verify.sh طلع 25 من 25، والبصمات 64,653 مطابق، و6 مختلفين (ملفات اتعدلت عمداً)، و0 ناقص. الفروع الأربعة مطابقة لـ GitHub. بعدها اتحوّل للخيار «معاً»: station-a = 8c2bc5d، وpm-052 = 13c0ded، واندمج فيه station-a والفرعين محتواهم متطابق. verify.sh طلع 25 من 25 قبل الدمج. القاعدة اتكتبت بنفس النص على الفرعين، والتعارض الوحيد كان في سطر التنبيه واتحل. DEC-287.",pre:[]},
-{n:12,t:"الاستكمال الدقيق + الوكيل الهندسي",s:"now",who:"Claude",state:"دلوقتي",
-msg:`الخطوة التالية: الاستكمال الدقيق من حيث توقف العمل قبل مرحلة النقل. لا تنفّذ أي عمل في المشروع قبل موافقتي.
+{n:12,t:"الاستكمال الدقيق + الوكيل الهندسي",s:"done",who:"Claude",sum:"اتعمل الوكيل git-steward، ونجح في أول وحدتين من أولهم لحد الدمج والرفع: sa/1-git-steward (DEC-288) وsa/2-resume (DEC-289)، وverify.sh طلع 25 من 25 في الاتنين. station-a = 8f0e7fe، وpm-052 = cf88318، والفرعين مطابقين لـ GitHub. RESUME.md: آخر شغل قبل النقل هو 0.56.0، ما اتغيّرش أي سطر كود من bed58c5. الوكيل جمع 9 ملاحظات لتحسين ملفه.",pre:[]},
+{n:13,t:"قرارات الاستكمال والرجوع للشغل",s:"now",who:"Claude",state:"دلوقتي",
+msg:`موافق. نفّذ بالترتيب، وكل وحدة عبر git-steward:
 
-أولاً: وكيل هندسي يقظ اسمه git-steward
-١. أنشئ الملف .claude/agents/git-steward.md بصيغة الوكلاء المعتادة (name و description و tools في الرأس). الوصف: «يُستدعى قبل كل وحدة عمل وقبل كل دمج، لضبط git والتسليم».
-محتوى الوكيل:
+١. الوحدة 3: حسّن ملف git-steward بالملاحظات التسع كلها. وأضف قاعدة واضحة لأخطاء الأوامر: لو الخطأ من صياغة الأمر والحالة لم تتغير (لا MERGE_HEAD، والفروع مطابقة لـ GitHub)، مسموح بإعادة واحدة مع تسجيلها في الملاحظات. غير ذلك: توقّف واسألني.
+٢. الوحدة 4: صحّح سطور الوثائق القديمة الثلاثة، ووحّد HANDOFF.md على أن الخطوة التالية = تشغيلي لـ 0.56.0.
+٣. الوحدة 5: ابدأ قياس سؤال Large الآن (قياس فقط، بلا كود)، واكتب النتيجة في ملف وارفعه.
+٤. أحكام ما قبل النقل (البند ٥): اعرضها علي بعد نتيجة التشغيل.
+٥. أنا سأشغّل 0.56.0 وأرفع ملف _ALL.txt. اكتب لي الخطوات بالضبط (الخط، والملف، ومكانه، وماذا أرفع) في سطور قصيرة.
 
-أ) دوره: حارس جودة التسليم. لا يكتب كود المشروع، بل يضمن أن كل تغيير منظم ومتحقق منه ومرفوع ومفهوم لأي شخص يكمل بعدنا.
-
-ب) في بداية أي جلسة:
-   - يسحب station-a و pm-052، ويتأكد أن النسخة المحلية مطابقة لـ GitHub.
-   - يقرأ HANDOFF.md وآخر سطر في STATION_A_LOG.md.
-   - لو وجد تعديلات غير مرفوعة، يبلغني قبل أي عمل.
-
-ج) قبل كل وحدة عمل:
-   - يكتب في سطر واحد: الهدف، والملفات المتوقع تغييرها، وطريقة التحقق.
-   - ينشئ فرعاً من station-a باسم sa/<رقم>-<وصف-قصير>.
-
-د) أثناء العمل:
-   - تعديلات صغيرة، ولكل تعديل رسالة: ماذا تغيّر ولماذا.
-   - لا ملفات كبيرة داخل git: أي ملف أكبر من 50 ميجا يُرفع أجزاءً مع بصماته، على فرع البيانات المكتوب في قاعدة الفروع.
-
-هـ) بوابة إلزامية قبل الدمج:
-   - verify.sh = 25 من 25.
-   - مراجعة الفرق كاملاً: لا ملفات مؤقتة، ولا أسرار، ولا تغييرات خارج الهدف.
-   - لو فشل أي فحص: يتوقف، ولا يدمج، ويشرح لي السبب والخيارات.
-
-و) الدمج والتسليم:
-   - دمج في station-a بـ --no-ff، ثم رفع، ثم تنفيذ قاعدة الفروع في CLAUDE.md.
-   - بعد الرفع: يتأكد أن آخر تعديل على GitHub = آخر تعديل محلي.
-   - يحدّث HANDOFF.md (أين نحن، والخطوة التالية)، ويضيف سطراً في STATION_A_LOG.md (التاريخ، ما تم، آخر تعديل، نتيجة verify.sh)، وسطر قرار DEC لو اتُّخذ قرار.
-
-ز) ممنوع نهائياً: force push، وإعادة كتابة التاريخ، وحذف الفروع، والرفع على فرع غير مسموح في CLAUDE.md، واعتبار أي خطوة منتهية قبل رفعها.
-
-ح) قبل نهاية الجلسة أو امتلاء السياق: يرفع كل شيء ويحدّث HANDOFF.md، بحيث تستطيع أي جلسة جديدة الاستكمال من أول سطر.
-
-٢. أضف في CLAUDE.md و WORKFLOW.md: «كل وحدة عمل تمر عبر وكيل git-steward قبل البدء وقبل الدمج». ثم ارفع هذه الخطوة نفسها عبر الوكيل، كأول تجربة له.
-
-ثانياً: الاسترجاع بهدوء
-٣. اقرأ HANDOFF.md و STATUS وسجل القرارات، وآخر ما تم قبل بداية النقل (قبل DEC-280).
-٤. اكتب RESUME.md: ما الذي كان قيد العمل قبل النقل؟ ما المكتمل؟ ما المعلق؟ ما الخطوة التالية بالضبط؟ وهل تأثر أي شيء بالنقل؟ ثم ارفعه عبر git-steward.
-٥. اعرض علي ملخصاً قصيراً ونقاط القرار، وانتظر موافقتي قبل أي عمل.`,
-pre:["WO-11 خلصت ✅. ابعت الرسالة دي دلوقتي.","الرسالة دي بتعمل وكيل هندسي اسمه git-steward، بيضبط إن كل خطوة تترفع على GitHub بشكل منظم ومفهوم لأي حد. وبعدين بترجّع Claude بهدوء لآخر نقطة كان واقف عندها قبل النقل، ويستنى موافقتك."],chk:"ابعتلي صورة رده."},
-{n:13,t:"تجهيز الأكاونت الجديد",s:"next",who:"إنت",note:"مؤجلة: الشغل راجع للأكاونت القديم دلوقتي.",
+بعد كل وحدة: سطر واحد بالنتيجة (الفرع، verify.sh، آخر تعديل).`,
+pre:["WO-12 خلصت ✅. قبل ما تبعت: غيّر الموديل من تحت مربع الكتابة (Medium ← High، أو Fable لو ظاهر).","الرسالة دي موافقتك على نقاط القرار: يحسّن ملف الوكيل، ويصلح سطور الوثائق، ويبدأ قياس Large، ويديك خطوات تشغيل 0.56.0."],chk:"ابعتلي صورة رده."},
+{n:14,t:"تجهيز الأكاونت الجديد",s:"next",who:"إنت",note:"مؤجلة: الشغل راجع للأكاونت القديم دلوقتي.",
 manual:["اتأكد إن خطة الأكاونت الجديد Pro أو Max أو أعلى، لأن جلسات Cloud مش بتشتغل على المجاني.","افتح نافذة Incognito، وادخل claude.ai/code بالأكاونت الجديد. GitHub مربوط خلاص ✅، اتأكد إن EDU-GPS/lat-ind ظاهر في قايمة المستودعات.","البيئة (تحت مربع الكتابة ← أيقونة الإعدادات جنب اسم البيئة Default):\n• Network access: سيبه Limited (بيسمح بمستودعات الحزم).\n• Setup script: سيبه فاضي.\n• Environment variables: سيبها فاضية، لأن المشروع مش محتاج متغيرات.","الإضافات: سطّب superpowers وأي إضافة تانية مكتوبة في migration/NEW_ACCOUNT_SETUP.md (من Plugins في claude.ai).","المهارات الـ 6: هيجهّزها Claude الجديد كملفات في الخطوة 12، وإنت ترفعها بعدها.","افتح جلسة جديدة: اختار المستودع EDU-GPS/lat-ind والفرع pm-052، وابعت رسالة WO-12 كأول رسالة."],
 chk:"ابعتلي صورة أول رد من Claude الجديد."},
-{n:14,t:"اختبار القبول في الأكاونت الجديد",s:"next",who:"Claude الجديد",note:"الرسالة دي تتبعت في الجلسة الجديدة (Incognito)، مش القديمة.",
+{n:15,t:"اختبار القبول في الأكاونت الجديد",s:"next",who:"Claude الجديد",note:"الرسالة دي تتبعت في الجلسة الجديدة (Incognito)، مش القديمة.",
 msg:`أنت تستلم مشروعاً منقولاً من حساب آخر.
 ابدأ بقراءة CLAUDE.md ثم HANDOFF.md و WORKFLOW.md، واعمل بنفس الطريقة المكتوبة فيها.
 
@@ -134,7 +103,7 @@ msg2:`لخّص المشروع، وأين توقفنا، والخطوة القا�
 msg2t:"وبعدها ابعت للجلسة القديمة السؤال ده، وقارن الردين ببعض:",
 chk:"لازم verify.sh يطلع 25 من 25 مطابق. لو كل البنود ✅ والملخصين متطابقين، يبقى النقل كامل. اشتغل على الجديد أسبوع قبل ما تعمل Archive للقديم."}
 ];
-const EN={"1": "Repository sync", "2": "Tag index rebuild", "3": "Dependency lockfile", "4": "Clean build baseline", "5": "Asset inventory", "6": "Handoff docs + profiles", "7": "Archive sizing test", "8": "Archive transfer", "9": "Checksum manifest", "10": "Dependency graph", "11": "Branch policy", "12": "Resume baseline", "13": "Target station setup", "14": "Acceptance run"};
+const EN={"1": "Repository sync", "2": "Tag index rebuild", "3": "Dependency lockfile", "4": "Clean build baseline", "5": "Asset inventory", "6": "Handoff docs + profiles", "7": "Archive sizing test", "8": "Archive transfer", "9": "Checksum manifest", "10": "Dependency graph", "11": "Branch policy", "12": "Resume baseline", "13": "Work resume", "14": "Target station setup", "15": "Acceptance run"};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let sent={};try{sent=JSON.parse(localStorage.getItem("lat-sent")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("lat-sent",JSON.stringify(sent))}catch(e){}};
